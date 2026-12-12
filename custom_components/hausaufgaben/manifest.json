@@ -1,0 +1,21 @@
+{
+  "domain": "hausaufgaben",
+  "name": "Hausaufgaben",
+  "after_dependencies": [
+    "frontend"
+  ],
+  "codeowners": [
+    "@Snake-23"
+  ],
+  "config_flow": true,
+  "dependencies": [
+    "http",
+    "websocket_api"
+  ],
+  "documentation": "https://github.com/Snake-23/ha-hausaufgaben",
+  "integration_type": "service",
+  "iot_class": "calculated",
+  "issue_tracker": "https://github.com/Snake-23/ha-hausaufgaben/issues",
+  "requirements": [],
+  "version": "1.2.0"
+}

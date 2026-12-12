@@ -1,0 +1,39 @@
+# Dashboard "Hausaufgaben" mit der Schul-Karte (Tafel, Stundenplan, Hefte).
+# Die Karte wird von der Integration automatisch geladen, es muss keine
+# Ressource eingetragen und nichts über HACS installiert werden.
+#
+# Einfügen: Einstellungen > Dashboards > Dashboard hinzufügen >
+# "Neues Dashboard von Grund auf" > öffnen > Stift > drei Punkte >
+# "Raw-Konfigurationseditor" > alles ersetzen > Speichern.
+#
+# Für jedes Kind einen eigenen Reiter: Block ab "- title:" kopieren und
+# Namen ersetzen (hier Mia und Ben).
+#
+# "type: panel" ist wichtig für das Tablet: Die Karte nutzt dann den ganzen
+# Bildschirm und passt sich automatisch so an, dass nichts gescrollt werden muss.
+
+title: Hausaufgaben
+views:
+  - title: Mia
+    path: mia
+    icon: mdi:school
+    type: panel
+    cards:
+      - type: custom:hausaufgaben-card
+        entity: todo.hausaufgaben_mia
+
+  - title: Ben
+    path: ben
+    icon: mdi:school-outline
+    type: panel
+    cards:
+      - type: custom:hausaufgaben-card
+        entity: todo.hausaufgaben_ben
+        # Optionen:
+        # ansicht: tablet      # immer alles auf einen Bildschirm (ohne Scrollen)
+        #                      # auto (Standard): Tablet-Ansicht ab 700 px Breite
+        #                      # normal: lange Seite zum Scrollen
+        # abstand: 20          # Pixel unten frei lassen, falls doch etwas fehlt
+        # stundenplan: false   # Stundenplan ausblenden
+        # erledigte: false     # erledigte Aufgaben ausblenden
+        # titel: "Hausaufgaben von"

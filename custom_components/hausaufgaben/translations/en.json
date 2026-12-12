@@ -1,0 +1,288 @@
+{
+  "config": {
+    "step": {
+      "user": {
+        "title": "Add child",
+        "description": "Set up once per child. Next you choose subjects, colours and the timetable.",
+        "data": {
+          "kind": "Child's name",
+          "stunden": "Lessons per day (max)",
+          "stundenplan_jetzt": "Enter timetable now"
+        },
+        "data_description": {
+          "stunden": "How many lessons does the longest school day have?",
+          "stundenplan_jetzt": "Can also be done later via Configure."
+        }
+      },
+      "faecher": {
+        "title": "Choose subjects",
+        "description": "Choose the subjects. Missing one? Type its name and press Enter.",
+        "data": {
+          "faecher": "Subjects"
+        }
+      },
+      "farben": {
+        "title": "Subject colours",
+        "description": "Each subject already has a colour. Tap a colour to change it. Subjects and homework use these colours on the dashboard."
+      },
+      "plan_0": {
+        "title": "Timetable Monday (1/5)",
+        "description": "Choose the subject for each lesson on **Monday**. Leave free periods empty.",
+        "data": {
+          "stunde_1": "Lesson 1",
+          "stunde_2": "Lesson 2",
+          "stunde_3": "Lesson 3",
+          "stunde_4": "Lesson 4",
+          "stunde_5": "Lesson 5",
+          "stunde_6": "Lesson 6",
+          "stunde_7": "Lesson 7",
+          "stunde_8": "Lesson 8",
+          "stunde_9": "Lesson 9",
+          "stunde_10": "Lesson 10"
+        }
+      },
+      "plan_1": {
+        "title": "Timetable Tuesday (2/5)",
+        "description": "Choose the subject for each lesson on **Tuesday**. Leave free periods empty.",
+        "data": {
+          "stunde_1": "Lesson 1",
+          "stunde_2": "Lesson 2",
+          "stunde_3": "Lesson 3",
+          "stunde_4": "Lesson 4",
+          "stunde_5": "Lesson 5",
+          "stunde_6": "Lesson 6",
+          "stunde_7": "Lesson 7",
+          "stunde_8": "Lesson 8",
+          "stunde_9": "Lesson 9",
+          "stunde_10": "Lesson 10"
+        }
+      },
+      "plan_2": {
+        "title": "Timetable Wednesday (3/5)",
+        "description": "Choose the subject for each lesson on **Wednesday**. Leave free periods empty.",
+        "data": {
+          "stunde_1": "Lesson 1",
+          "stunde_2": "Lesson 2",
+          "stunde_3": "Lesson 3",
+          "stunde_4": "Lesson 4",
+          "stunde_5": "Lesson 5",
+          "stunde_6": "Lesson 6",
+          "stunde_7": "Lesson 7",
+          "stunde_8": "Lesson 8",
+          "stunde_9": "Lesson 9",
+          "stunde_10": "Lesson 10"
+        }
+      },
+      "plan_3": {
+        "title": "Timetable Thursday (4/5)",
+        "description": "Choose the subject for each lesson on **Thursday**. Leave free periods empty.",
+        "data": {
+          "stunde_1": "Lesson 1",
+          "stunde_2": "Lesson 2",
+          "stunde_3": "Lesson 3",
+          "stunde_4": "Lesson 4",
+          "stunde_5": "Lesson 5",
+          "stunde_6": "Lesson 6",
+          "stunde_7": "Lesson 7",
+          "stunde_8": "Lesson 8",
+          "stunde_9": "Lesson 9",
+          "stunde_10": "Lesson 10"
+        }
+      },
+      "plan_4": {
+        "title": "Timetable Friday (5/5)",
+        "description": "Choose the subject for each lesson on **Friday**. Leave free periods empty.",
+        "data": {
+          "stunde_1": "Lesson 1",
+          "stunde_2": "Lesson 2",
+          "stunde_3": "Lesson 3",
+          "stunde_4": "Lesson 4",
+          "stunde_5": "Lesson 5",
+          "stunde_6": "Lesson 6",
+          "stunde_7": "Lesson 7",
+          "stunde_8": "Lesson 8",
+          "stunde_9": "Lesson 9",
+          "stunde_10": "Lesson 10"
+        }
+      }
+    },
+    "error": {
+      "name_ungueltig": "Please enter a valid name."
+    },
+    "abort": {
+      "already_configured": "This child already has a homework list."
+    }
+  },
+  "options": {
+    "step": {
+      "init": {
+        "title": "Settings",
+        "description": "What do you want to change? Finish with **Save**.",
+        "menu_options": {
+          "faecher": "📚 Subjects and colours",
+          "plan_0": "🗓️ Timetable",
+          "allgemein": "⚙️ General",
+          "speichern": "💾 Save and close"
+        }
+      },
+      "faecher": {
+        "title": "Choose subjects",
+        "description": "Choose the subjects. Missing one? Type its name and press Enter.",
+        "data": {
+          "faecher": "Subjects"
+        }
+      },
+      "farben": {
+        "title": "Subject colours",
+        "description": "Each subject already has a colour. Tap a colour to change it. Subjects and homework use these colours on the dashboard."
+      },
+      "allgemein": {
+        "title": "General",
+        "data": {
+          "stunden": "Lessons per day (max)",
+          "auto_faellig": "Set due date automatically (next lesson of the subject, otherwise next school day)",
+          "erledigte_loeschen_nach": "Delete completed tasks after (0 = never)"
+        }
+      },
+      "plan_0": {
+        "title": "Timetable Monday (1/5)",
+        "description": "Choose the subject for each lesson on **Monday**. Leave free periods empty.",
+        "data": {
+          "stunde_1": "Lesson 1",
+          "stunde_2": "Lesson 2",
+          "stunde_3": "Lesson 3",
+          "stunde_4": "Lesson 4",
+          "stunde_5": "Lesson 5",
+          "stunde_6": "Lesson 6",
+          "stunde_7": "Lesson 7",
+          "stunde_8": "Lesson 8",
+          "stunde_9": "Lesson 9",
+          "stunde_10": "Lesson 10"
+        }
+      },
+      "plan_1": {
+        "title": "Timetable Tuesday (2/5)",
+        "description": "Choose the subject for each lesson on **Tuesday**. Leave free periods empty.",
+        "data": {
+          "stunde_1": "Lesson 1",
+          "stunde_2": "Lesson 2",
+          "stunde_3": "Lesson 3",
+          "stunde_4": "Lesson 4",
+          "stunde_5": "Lesson 5",
+          "stunde_6": "Lesson 6",
+          "stunde_7": "Lesson 7",
+          "stunde_8": "Lesson 8",
+          "stunde_9": "Lesson 9",
+          "stunde_10": "Lesson 10"
+        }
+      },
+      "plan_2": {
+        "title": "Timetable Wednesday (3/5)",
+        "description": "Choose the subject for each lesson on **Wednesday**. Leave free periods empty.",
+        "data": {
+          "stunde_1": "Lesson 1",
+          "stunde_2": "Lesson 2",
+          "stunde_3": "Lesson 3",
+          "stunde_4": "Lesson 4",
+          "stunde_5": "Lesson 5",
+          "stunde_6": "Lesson 6",
+          "stunde_7": "Lesson 7",
+          "stunde_8": "Lesson 8",
+          "stunde_9": "Lesson 9",
+          "stunde_10": "Lesson 10"
+        }
+      },
+      "plan_3": {
+        "title": "Timetable Thursday (4/5)",
+        "description": "Choose the subject for each lesson on **Thursday**. Leave free periods empty.",
+        "data": {
+          "stunde_1": "Lesson 1",
+          "stunde_2": "Lesson 2",
+          "stunde_3": "Lesson 3",
+          "stunde_4": "Lesson 4",
+          "stunde_5": "Lesson 5",
+          "stunde_6": "Lesson 6",
+          "stunde_7": "Lesson 7",
+          "stunde_8": "Lesson 8",
+          "stunde_9": "Lesson 9",
+          "stunde_10": "Lesson 10"
+        }
+      },
+      "plan_4": {
+        "title": "Timetable Friday (5/5)",
+        "description": "Choose the subject for each lesson on **Friday**. Leave free periods empty.",
+        "data": {
+          "stunde_1": "Lesson 1",
+          "stunde_2": "Lesson 2",
+          "stunde_3": "Lesson 3",
+          "stunde_4": "Lesson 4",
+          "stunde_5": "Lesson 5",
+          "stunde_6": "Lesson 6",
+          "stunde_7": "Lesson 7",
+          "stunde_8": "Lesson 8",
+          "stunde_9": "Lesson 9",
+          "stunde_10": "Lesson 10"
+        }
+      }
+    }
+  },
+  "entity": {
+    "sensor": {
+      "offen": {
+        "name": "Open tasks"
+      },
+      "heute_faellig": {
+        "name": "Due today"
+      },
+      "morgen_faellig": {
+        "name": "Due tomorrow"
+      },
+      "ueberfaellig": {
+        "name": "Overdue"
+      },
+      "naechste_faelligkeit": {
+        "name": "Next due date"
+      },
+      "stundenplan": {
+        "name": "Timetable next school day"
+      }
+    },
+    "binary_sensor": {
+      "fertig": {
+        "name": "Done",
+        "state": {
+          "on": "All done",
+          "off": "Still open"
+        }
+      }
+    }
+  },
+  "services": {
+    "eintragen": {
+      "name": "Add homework",
+      "description": "Adds a homework task to a child's list.",
+      "fields": {
+        "entity_id": {
+          "name": "List",
+          "description": "The child's homework list."
+        },
+        "fach": {
+          "name": "Subject",
+          "description": "Optional, e.g. Maths. Abbreviations are recognised."
+        },
+        "aufgabe": {
+          "name": "Task",
+          "description": "What needs to be done."
+        },
+        "faellig": {
+          "name": "Due on",
+          "description": "Empty = next lesson of this subject."
+        },
+        "notiz": {
+          "name": "Note",
+          "description": "Additional notes."
+        }
+      }
+    }
+  }
+}

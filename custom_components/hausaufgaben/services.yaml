@@ -1,0 +1,24 @@
+eintragen:
+  fields:
+    entity_id:
+      required: true
+      selector:
+        entity:
+          integration: hausaufgaben
+          domain: todo
+    fach:
+      example: Mathe
+      selector:
+        text:
+    aufgabe:
+      required: true
+      example: Buch S. 42 Nr. 3 und 4
+      selector:
+        text:
+    faellig:
+      selector:
+        date:
+    notiz:
+      selector:
+        text:
+          multiline: true

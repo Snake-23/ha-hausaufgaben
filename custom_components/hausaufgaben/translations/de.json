@@ -1,0 +1,288 @@
+{
+  "config": {
+    "step": {
+      "user": {
+        "title": "Kind hinzufügen",
+        "description": "Für jedes Kind einmal einrichten. Danach wählst du Fächer, Farben und trägst den Stundenplan ein.",
+        "data": {
+          "kind": "Name des Kindes",
+          "stunden": "Stunden pro Tag (höchstens)",
+          "stundenplan_jetzt": "Stundenplan jetzt eintragen"
+        },
+        "data_description": {
+          "stunden": "Wie viele Stunden hat der längste Schultag? Bestimmt die Zeilen im Stundenplan.",
+          "stundenplan_jetzt": "Geht auch später über „Konfigurieren“."
+        }
+      },
+      "faecher": {
+        "title": "Fächer auswählen",
+        "description": "Wähle die Fächer deines Kindes aus. Fehlt eins, einfach den Namen eintippen und mit Enter übernehmen.",
+        "data": {
+          "faecher": "Fächer"
+        }
+      },
+      "farben": {
+        "title": "Farben der Fächer",
+        "description": "Jedes Fach hat schon eine passende Farbe. Tippe auf eine Farbe, um sie zu ändern. Mit diesen Farben erscheinen Fächer und Hausaufgaben im Dashboard."
+      },
+      "plan_0": {
+        "title": "Stundenplan Montag (1/5)",
+        "description": "Wähle für jede Stunde am **Montag** das Fach aus. Freistunden und Stunden nach Schulschluss einfach leer lassen.",
+        "data": {
+          "stunde_1": "1. Stunde",
+          "stunde_2": "2. Stunde",
+          "stunde_3": "3. Stunde",
+          "stunde_4": "4. Stunde",
+          "stunde_5": "5. Stunde",
+          "stunde_6": "6. Stunde",
+          "stunde_7": "7. Stunde",
+          "stunde_8": "8. Stunde",
+          "stunde_9": "9. Stunde",
+          "stunde_10": "10. Stunde"
+        }
+      },
+      "plan_1": {
+        "title": "Stundenplan Dienstag (2/5)",
+        "description": "Wähle für jede Stunde am **Dienstag** das Fach aus. Freistunden und Stunden nach Schulschluss einfach leer lassen.",
+        "data": {
+          "stunde_1": "1. Stunde",
+          "stunde_2": "2. Stunde",
+          "stunde_3": "3. Stunde",
+          "stunde_4": "4. Stunde",
+          "stunde_5": "5. Stunde",
+          "stunde_6": "6. Stunde",
+          "stunde_7": "7. Stunde",
+          "stunde_8": "8. Stunde",
+          "stunde_9": "9. Stunde",
+          "stunde_10": "10. Stunde"
+        }
+      },
+      "plan_2": {
+        "title": "Stundenplan Mittwoch (3/5)",
+        "description": "Wähle für jede Stunde am **Mittwoch** das Fach aus. Freistunden und Stunden nach Schulschluss einfach leer lassen.",
+        "data": {
+          "stunde_1": "1. Stunde",
+          "stunde_2": "2. Stunde",
+          "stunde_3": "3. Stunde",
+          "stunde_4": "4. Stunde",
+          "stunde_5": "5. Stunde",
+          "stunde_6": "6. Stunde",
+          "stunde_7": "7. Stunde",
+          "stunde_8": "8. Stunde",
+          "stunde_9": "9. Stunde",
+          "stunde_10": "10. Stunde"
+        }
+      },
+      "plan_3": {
+        "title": "Stundenplan Donnerstag (4/5)",
+        "description": "Wähle für jede Stunde am **Donnerstag** das Fach aus. Freistunden und Stunden nach Schulschluss einfach leer lassen.",
+        "data": {
+          "stunde_1": "1. Stunde",
+          "stunde_2": "2. Stunde",
+          "stunde_3": "3. Stunde",
+          "stunde_4": "4. Stunde",
+          "stunde_5": "5. Stunde",
+          "stunde_6": "6. Stunde",
+          "stunde_7": "7. Stunde",
+          "stunde_8": "8. Stunde",
+          "stunde_9": "9. Stunde",
+          "stunde_10": "10. Stunde"
+        }
+      },
+      "plan_4": {
+        "title": "Stundenplan Freitag (5/5)",
+        "description": "Wähle für jede Stunde am **Freitag** das Fach aus. Freistunden und Stunden nach Schulschluss einfach leer lassen.",
+        "data": {
+          "stunde_1": "1. Stunde",
+          "stunde_2": "2. Stunde",
+          "stunde_3": "3. Stunde",
+          "stunde_4": "4. Stunde",
+          "stunde_5": "5. Stunde",
+          "stunde_6": "6. Stunde",
+          "stunde_7": "7. Stunde",
+          "stunde_8": "8. Stunde",
+          "stunde_9": "9. Stunde",
+          "stunde_10": "10. Stunde"
+        }
+      }
+    },
+    "error": {
+      "name_ungueltig": "Bitte einen gültigen Namen eingeben."
+    },
+    "abort": {
+      "already_configured": "Für dieses Kind gibt es schon eine Hausaufgabenliste."
+    }
+  },
+  "options": {
+    "step": {
+      "init": {
+        "title": "Einstellungen",
+        "description": "Was möchtest du ändern? Zum Schluss auf **Speichern** tippen.",
+        "menu_options": {
+          "faecher": "📚 Fächer und Farben",
+          "plan_0": "🗓️ Stundenplan",
+          "allgemein": "⚙️ Allgemein",
+          "speichern": "💾 Speichern und schließen"
+        }
+      },
+      "faecher": {
+        "title": "Fächer auswählen",
+        "description": "Wähle die Fächer deines Kindes aus. Fehlt eins, einfach den Namen eintippen und mit Enter übernehmen.",
+        "data": {
+          "faecher": "Fächer"
+        }
+      },
+      "farben": {
+        "title": "Farben der Fächer",
+        "description": "Jedes Fach hat schon eine passende Farbe. Tippe auf eine Farbe, um sie zu ändern. Mit diesen Farben erscheinen Fächer und Hausaufgaben im Dashboard."
+      },
+      "allgemein": {
+        "title": "Allgemein",
+        "data": {
+          "stunden": "Stunden pro Tag (höchstens)",
+          "auto_faellig": "Fälligkeit automatisch setzen (nächste Stunde im Fach, sonst nächster Schultag)",
+          "erledigte_loeschen_nach": "Erledigte Aufgaben löschen nach (0 = nie)"
+        }
+      },
+      "plan_0": {
+        "title": "Stundenplan Montag (1/5)",
+        "description": "Wähle für jede Stunde am **Montag** das Fach aus. Freistunden und Stunden nach Schulschluss einfach leer lassen.",
+        "data": {
+          "stunde_1": "1. Stunde",
+          "stunde_2": "2. Stunde",
+          "stunde_3": "3. Stunde",
+          "stunde_4": "4. Stunde",
+          "stunde_5": "5. Stunde",
+          "stunde_6": "6. Stunde",
+          "stunde_7": "7. Stunde",
+          "stunde_8": "8. Stunde",
+          "stunde_9": "9. Stunde",
+          "stunde_10": "10. Stunde"
+        }
+      },
+      "plan_1": {
+        "title": "Stundenplan Dienstag (2/5)",
+        "description": "Wähle für jede Stunde am **Dienstag** das Fach aus. Freistunden und Stunden nach Schulschluss einfach leer lassen.",
+        "data": {
+          "stunde_1": "1. Stunde",
+          "stunde_2": "2. Stunde",
+          "stunde_3": "3. Stunde",
+          "stunde_4": "4. Stunde",
+          "stunde_5": "5. Stunde",
+          "stunde_6": "6. Stunde",
+          "stunde_7": "7. Stunde",
+          "stunde_8": "8. Stunde",
+          "stunde_9": "9. Stunde",
+          "stunde_10": "10. Stunde"
+        }
+      },
+      "plan_2": {
+        "title": "Stundenplan Mittwoch (3/5)",
+        "description": "Wähle für jede Stunde am **Mittwoch** das Fach aus. Freistunden und Stunden nach Schulschluss einfach leer lassen.",
+        "data": {
+          "stunde_1": "1. Stunde",
+          "stunde_2": "2. Stunde",
+          "stunde_3": "3. Stunde",
+          "stunde_4": "4. Stunde",
+          "stunde_5": "5. Stunde",
+          "stunde_6": "6. Stunde",
+          "stunde_7": "7. Stunde",
+          "stunde_8": "8. Stunde",
+          "stunde_9": "9. Stunde",
+          "stunde_10": "10. Stunde"
+        }
+      },
+      "plan_3": {
+        "title": "Stundenplan Donnerstag (4/5)",
+        "description": "Wähle für jede Stunde am **Donnerstag** das Fach aus. Freistunden und Stunden nach Schulschluss einfach leer lassen.",
+        "data": {
+          "stunde_1": "1. Stunde",
+          "stunde_2": "2. Stunde",
+          "stunde_3": "3. Stunde",
+          "stunde_4": "4. Stunde",
+          "stunde_5": "5. Stunde",
+          "stunde_6": "6. Stunde",
+          "stunde_7": "7. Stunde",
+          "stunde_8": "8. Stunde",
+          "stunde_9": "9. Stunde",
+          "stunde_10": "10. Stunde"
+        }
+      },
+      "plan_4": {
+        "title": "Stundenplan Freitag (5/5)",
+        "description": "Wähle für jede Stunde am **Freitag** das Fach aus. Freistunden und Stunden nach Schulschluss einfach leer lassen.",
+        "data": {
+          "stunde_1": "1. Stunde",
+          "stunde_2": "2. Stunde",
+          "stunde_3": "3. Stunde",
+          "stunde_4": "4. Stunde",
+          "stunde_5": "5. Stunde",
+          "stunde_6": "6. Stunde",
+          "stunde_7": "7. Stunde",
+          "stunde_8": "8. Stunde",
+          "stunde_9": "9. Stunde",
+          "stunde_10": "10. Stunde"
+        }
+      }
+    }
+  },
+  "entity": {
+    "sensor": {
+      "offen": {
+        "name": "Offene Aufgaben"
+      },
+      "heute_faellig": {
+        "name": "Heute fällig"
+      },
+      "morgen_faellig": {
+        "name": "Morgen fällig"
+      },
+      "ueberfaellig": {
+        "name": "Überfällig"
+      },
+      "naechste_faelligkeit": {
+        "name": "Nächste Fälligkeit"
+      },
+      "stundenplan": {
+        "name": "Stundenplan nächster Schultag"
+      }
+    },
+    "binary_sensor": {
+      "fertig": {
+        "name": "Fertig",
+        "state": {
+          "on": "Alles erledigt",
+          "off": "Noch offen"
+        }
+      }
+    }
+  },
+  "services": {
+    "eintragen": {
+      "name": "Hausaufgabe eintragen",
+      "description": "Trägt eine Hausaufgabe in die Liste eines Kindes ein.",
+      "fields": {
+        "entity_id": {
+          "name": "Liste",
+          "description": "Hausaufgabenliste des Kindes."
+        },
+        "fach": {
+          "name": "Fach",
+          "description": "Optional, z. B. Mathe. Abkürzungen wie „Ma“ werden erkannt."
+        },
+        "aufgabe": {
+          "name": "Aufgabe",
+          "description": "Was zu tun ist."
+        },
+        "faellig": {
+          "name": "Fällig am",
+          "description": "Leer = nächste Stunde in diesem Fach laut Stundenplan."
+        },
+        "notiz": {
+          "name": "Notiz",
+          "description": "Zusätzliche Hinweise."
+        }
+      }
+    }
+  }
+}
