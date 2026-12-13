@@ -11,6 +11,7 @@
  *                         # tablet = alles auf einen Bildschirm, ohne Scrollen
  *                         # auto   = Tablet-Ansicht ab 700 px Bildschirmbreite
  *   abstand: 0            # optional, Pixel unten frei lassen (Tablet-Ansicht)
+ *   sprache: de           # optional: de | en (Standard: Sprache von Home Assistant)
  */
 
 const HA_VERSION = new URL(import.meta.url).searchParams.get("v") || "dev";
@@ -25,6 +26,67 @@ if (!document.getElementById("hausaufgaben-font")) {
   document.head.appendChild(st);
 }
 
+// ---------- Sprachen (richtet sich nach der Sprache in Home Assistant) ----------
+const TEXTE = {
+  de: {
+    locale: "de-DE", tage: ["Mo", "Di", "Mi", "Do", "Fr"],
+    titel: "Hausaufgaben von", hausaufgaben: "Hausaufgaben", stundenplan: "Stundenplan",
+    tippenBearbeiten: "Tippen zum Bearbeiten", fachAntippen: "Fach antippen = Hausaufgabe eintragen",
+    eintragenLang: "Hausaufgabe eintragen", eintragenKurz: "Eintragen",
+    erledigtN: (n) => `${n} erledigt`, erledigtTitel: "✓ Erledigt",
+    hakenTipp: "Haken antippen, um eine Aufgabe wieder zu öffnen.", schliessen: "Schließen",
+    allesErledigt: "Alles<br>erledigt!", morgenFertig: "Für morgen<br>fertig!", offen: "offen",
+    ueberfaelligN: (n) => `${n} überfällig!`,
+    hwFaellig: (n) => `${n} Hausaufgabe(n) fällig`, hwFuer: (f, d) => `${f}: Hausaufgabe für ${d} eintragen`,
+    ohneDatum: "ohne Datum", seit: (d) => `⚠ seit ${d}`, heute: "heute", morgen: "morgen",
+    wiederOeffnen: "Wieder öffnen", erledigt: "Erledigt", sonstiges: "Sonstiges",
+    neuIn: (f) => `Neue Aufgabe in ${f}`,
+    leer: "Keine Hausaufgaben offen!", leerKlein: "Super gemacht. Neue Aufgaben mit dem Bleistift eintragen.",
+    konnteNicht: (e) => `Konnte nicht speichern: ${e}`, ohneFach: "Ohne Fach",
+    naechsteStunde: (f) => `Nächste ${f}-Stunde`, naechsterSchultag: "Nächster Schultag", inWoche: "In einer Woche",
+    neu: "Neue Hausaufgabe", bearbeiten: "Hausaufgabe bearbeiten", fach: "Fach", wasAuf: "Was ist auf?",
+    wasAufPh: "z. B. Buch S. 42 Nr. 3 und 4", bisWann: "Bis wann?",
+    laut: (f, d) => `📅 Laut Stundenplan ist die nächste ${f}-Stunde am ${d}.`,
+    notiz: "Notiz", optional: "(optional)", notizPh: "z. B. Lösungsweg aufschreiben",
+    loeschen: "Löschen", wirklich: "Wirklich löschen?", abbrechen: "Abbrechen", speichern: "Speichern",
+    speichernFehler: (e) => `Speichern fehlgeschlagen: ${e}`, loeschenFehler: (e) => `Löschen fehlgeschlagen: ${e}`,
+    laden: "Hausaufgaben werden geladen …",
+    keineListe: (e) => `Ist <b>${e}</b> eine Hausaufgabenliste und die Integration geladen?`,
+    entityFehlt: "Bitte 'entity' angeben, z. B. todo.hausaufgaben_mia",
+  },
+  en: {
+    locale: "en-GB", tage: ["Mon", "Tue", "Wed", "Thu", "Fri"],
+    titel: "Homework of", hausaufgaben: "Homework", stundenplan: "Timetable",
+    tippenBearbeiten: "Tap to edit", fachAntippen: "Tap a subject to add homework",
+    eintragenLang: "Add homework", eintragenKurz: "Add",
+    erledigtN: (n) => `${n} done`, erledigtTitel: "✓ Done",
+    hakenTipp: "Tap the tick to reopen a task.", schliessen: "Close",
+    allesErledigt: "All<br>done!", morgenFertig: "Ready for<br>tomorrow!", offen: "open",
+    ueberfaelligN: (n) => `${n} overdue!`,
+    hwFaellig: (n) => `${n} homework due`, hwFuer: (f, d) => `${f}: add homework for ${d}`,
+    ohneDatum: "no date", seit: (d) => `⚠ since ${d}`, heute: "today", morgen: "tomorrow",
+    wiederOeffnen: "Reopen", erledigt: "Done", sonstiges: "Other",
+    neuIn: (f) => `New task in ${f}`,
+    leer: "No homework left!", leerKlein: "Well done. Add new tasks with the pencil.",
+    konnteNicht: (e) => `Could not save: ${e}`, ohneFach: "No subject",
+    naechsteStunde: (f) => `Next ${f} lesson`, naechsterSchultag: "Next school day", inWoche: "In one week",
+    neu: "New homework", bearbeiten: "Edit homework", fach: "Subject", wasAuf: "What's the task?",
+    wasAufPh: "e.g. Book p. 42 no. 3 and 4", bisWann: "Due when?",
+    laut: (f, d) => `📅 According to the timetable the next ${f} lesson is on ${d}.`,
+    notiz: "Note", optional: "(optional)", notizPh: "e.g. show your working",
+    loeschen: "Delete", wirklich: "Really delete?", abbrechen: "Cancel", speichern: "Save",
+    speichernFehler: (e) => `Saving failed: ${e}`, loeschenFehler: (e) => `Deleting failed: ${e}`,
+    laden: "Loading homework …",
+    keineListe: (e) => `Is <b>${e}</b> a homework list and is the integration loaded?`,
+    entityFehlt: "Please set 'entity', e.g. todo.hausaufgaben_mia",
+  },
+};
+let SPRACHE = (navigator.language || "de").toLowerCase().startsWith("de") ? "de" : "en";
+const t = (schluessel, ...werte) => {
+  const v = TEXTE[SPRACHE][schluessel] ?? TEXTE.de[schluessel];
+  return typeof v === "function" ? v(...werte) : v;
+};
+
 const esc = (s) =>
   String(s ?? "").replace(/[&<>"']/g, (c) => ({ "&": "&amp;", "<": "&lt;", ">": "&gt;", '"': "&quot;", "'": "&#39;" })[c]);
 const datum = (iso) => {
@@ -38,8 +100,8 @@ const plusTage = (isoStr, n) => {
   d.setDate(d.getDate() + n);
   return iso(d);
 };
-const kurz = (isoStr) => datum(isoStr).toLocaleDateString("de-DE", { weekday: "short", day: "2-digit", month: "2-digit" });
-const lang = (isoStr) => datum(isoStr).toLocaleDateString("de-DE", { weekday: "long", day: "numeric", month: "long" });
+const kurz = (isoStr) => datum(isoStr).toLocaleDateString(t("locale"), { weekday: "short", day: "2-digit", month: "2-digit" });
+const lang = (isoStr) => datum(isoStr).toLocaleDateString(t("locale"), { weekday: "long", day: "numeric", month: "long" });
 const rgb = (hex) => {
   const h = (hex || GRAU).replace("#", "");
   return [0, 2, 4].map((i) => parseInt(h.substr(i, 2), 16));
@@ -49,12 +111,12 @@ const textAuf = (hex) => {
   const [r, g, b] = rgb(hex);
   return (0.299 * r + 0.587 * g + 0.114 * b) / 255 > 0.62 ? "#2b2b2b" : "#ffffff";
 };
-const KUERZEL = { sachunterricht: "SU", religion: "Rel", englisch: "Eng", deutsch: "De", mathe: "Ma", mathematik: "Ma", musik: "Mu", kunst: "Ku", sport: "Sp", ethik: "Eth", werken: "We", klassenleiterstunde: "Kl" };
+const KUERZEL = { "form time": "FT", "religious education": "RE", "design & technology": "DT", maths: "Ma", science: "Sci", sachunterricht: "SU", religion: "Rel", englisch: "Eng", deutsch: "De", mathe: "Ma", mathematik: "Ma", musik: "Mu", kunst: "Ku", sport: "Sp", ethik: "Eth", werken: "We", klassenleiterstunde: "Kl" };
 const abkuerzung = (name) => {
   const k = KUERZEL[name.toLowerCase()];
   if (k) return k;
   const teile = name.split(/\s+/).filter(Boolean);
-  return teile.length > 1 ? teile.map((t) => t[0].toUpperCase()).join("").slice(0, 3) : name.slice(0, 3);
+  return teile.length > 1 ? teile.map((wort) => wort[0].toUpperCase()).join("").slice(0, 3) : name.slice(0, 3);
 };
 const fachVars = (farbe) => {
   const f = farbe || GRAU;
@@ -325,7 +387,7 @@ class HausaufgabenCard extends HTMLElement {
   }
 
   setConfig(config) {
-    if (!config || !config.entity) throw new Error("Bitte 'entity' angeben, z. B. todo.hausaufgaben_mia");
+    if (!config || !config.entity) throw new Error(t("entityFehlt"));
     const neu = !this._config || this._config.entity !== config.entity;
     this._config = { stundenplan: true, erledigte: true, ansicht: "auto", abstand: 0, ...config };
     if (neu) {
@@ -339,6 +401,12 @@ class HausaufgabenCard extends HTMLElement {
   set hass(hass) {
     const erstes = !this._hass;
     this._hass = hass;
+    const wunsch = this._config?.sprache || hass?.locale?.language || hass?.language || "de";
+    const sprache = String(wunsch).toLowerCase().startsWith("de") ? "de" : "en";
+    if (sprache !== SPRACHE) {
+      SPRACHE = sprache;
+      this._render();
+    }
     if (erstes) this._abonnieren();
   }
 
@@ -405,15 +473,15 @@ class HausaufgabenCard extends HTMLElement {
   _render() {
     if (!this._config) return;
     if (this._fehler) {
-      this._inhalt.innerHTML = `<div class="hinweisbox">⚠️ ${esc(this._fehler)}<br><small>Ist <b>${esc(this._config.entity)}</b> eine Hausaufgabenliste und die Integration geladen?</small></div>`;
+      this._inhalt.innerHTML = `<div class="hinweisbox">⚠️ ${esc(this._fehler)}<br><small>${t("keineListe", esc(this._config.entity))}</small></div>`;
       return;
     }
     const d = this._daten;
     if (!d) {
-      this._inhalt.innerHTML = `<div class="hinweisbox hand" style="font-size:1.4em">Hausaufgaben werden geladen …</div>`;
+      this._inhalt.innerHTML = `<div class="hinweisbox hand" style="font-size:1.4em">${t("laden")}</div>`;
       return;
     }
-    const titel = this._config.titel || "Hausaufgaben von";
+    const titel = this._config.titel || t("titel");
     this._tablet = this._tabletModus();
     if (this._tablet) {
       this._renderTablet(d, titel);
@@ -423,7 +491,7 @@ class HausaufgabenCard extends HTMLElement {
       ${this._tafel(d, titel)}
       <div class="papier">
         ${this._config.stundenplan && d.faecher.length ? this._plan(d) : ""}
-        <h3><span class="mark">Hausaufgaben</span><span class="hinweis">Tippen zum Bearbeiten</span></h3>
+        <h3><span class="mark">${t("hausaufgaben")}</span><span class="hinweis">${t("tippenBearbeiten")}</span></h3>
         ${d.offen.length ? this._hefte(d) : this._leer()}
         ${this._config.erledigte && d.erledigt.length ? this._erledigt(d) : ""}
         <div class="stift-wrap">${this._stift()}</div>
@@ -431,9 +499,9 @@ class HausaufgabenCard extends HTMLElement {
   }
 
   _stift() {
-    return `<button class="stift" data-neu="1" aria-label="Hausaufgabe eintragen">
+    return `<button class="stift" data-neu="1" aria-label="${t("eintragenLang")}">
       <span class="radierer"></span><span class="zwinge"></span>
-      <span class="koerper"><ha-icon icon="mdi:plus-circle-outline"></ha-icon>${this._tablet ? "Eintragen" : "Hausaufgabe eintragen"}</span>
+      <span class="koerper"><ha-icon icon="mdi:plus-circle-outline"></ha-icon>${this._tablet ? t("eintragenKurz") : t("eintragenLang")}</span>
       <span class="spitze"></span></button>`;
   }
 
@@ -455,10 +523,10 @@ class HausaufgabenCard extends HTMLElement {
     const hoch = window.innerHeight > window.innerWidth * 1.05;
     const plan = this._config.stundenplan && d.faecher.length ? this._plan(d) : "";
     const erl = this._config.erledigte && d.erledigt.length
-      ? `<button class="erl-chip" data-dlg-erledigt="1"><ha-icon icon="mdi:check-all"></ha-icon>${d.erledigt.length} erledigt</button>` : "";
+      ? `<button class="erl-chip" data-dlg-erledigt="1"><ha-icon icon="mdi:check-all"></ha-icon>${t("erledigtN", d.erledigt.length)}</button>` : "";
     const links = `<div class="fit-links">${this._tafel(d, titel)}${plan}</div>`;
     const rechts = `<div class="fit-rechts">
-        <div class="r-kopf"><h3><span class="mark">Hausaufgaben</span></h3>${erl}${this._stift()}</div>
+        <div class="r-kopf"><h3><span class="mark">${t("hausaufgaben")}</span></h3>${erl}${this._stift()}</div>
         ${d.offen.length ? this._hefte(d) : this._leer()}
       </div>`;
     this._inhalt.innerHTML = `<div class="fit ${hoch ? "hoch" : ""}"><div class="fit-in">${hoch ? links + rechts : links + rechts}</div></div>`;
@@ -513,10 +581,10 @@ class HausaufgabenCard extends HTMLElement {
     const zeilen = d.erledigt.slice(0, 40).map((a) => `<div style="${fachVars(a.farbe)}">${this._zeile(a, true)}</div>`).join("");
     this._dlgRoot.innerHTML = `<div class="overlay"><div class="block erl-liste" role="dialog">
       <div class="spirale">${"<i></i>".repeat(9)}</div>
-      <div class="b-inhalt"><h4>✓ Erledigt</h4>
-        <div class="tipp" style="margin-bottom:6px">Haken antippen, um eine Aufgabe wieder zu öffnen.</div>
+      <div class="b-inhalt"><h4>${t("erledigtTitel")}</h4>
+        <div class="tipp" style="margin-bottom:6px">${t("hakenTipp")}</div>
         <div class="seite">${zeilen}</div>
-        <div class="aktionen"><div class="rechts"><button class="knopf k-ab" data-dlg="abbrechen">Schließen</button></div></div>
+        <div class="aktionen"><div class="rechts"><button class="knopf k-ab" data-dlg="abbrechen">${t("schliessen")}</button></div></div>
       </div></div></div>`;
     this._dlg = { modus: "liste" };
   }
@@ -524,10 +592,10 @@ class HausaufgabenCard extends HTMLElement {
   _tafel(d, titel) {
     const ueber = d.offen.filter((a) => a.kategorie === "überfällig").length;
     const rechts = d.offen.length === 0
-      ? `<div class="stern"><ha-icon icon="mdi:star"></ha-icon>Alles<br>erledigt!</div>`
+      ? `<div class="stern"><ha-icon icon="mdi:star"></ha-icon>${t("allesErledigt")}</div>`
       : d.fertig
-        ? `<div class="stern"><ha-icon icon="mdi:thumb-up"></ha-icon>Für morgen<br>fertig!</div>`
-        : `<div class="kreis"><b>${d.offen.length}</b><span>offen</span></div>${ueber ? `<div class="rotkreide">${ueber} überfällig!</div>` : ""}`;
+        ? `<div class="stern"><ha-icon icon="mdi:thumb-up"></ha-icon>${t("morgenFertig")}</div>`
+        : `<div class="kreis"><b>${d.offen.length}</b><span>${t("offen")}</span></div>${ueber ? `<div class="rotkreide">${t("ueberfaelligN", ueber)}</div>` : ""}`;
     return `<div class="rahmen"><div class="tafel">
         <div class="t-links">
           <div class="t-klein">${esc(titel)}</div>
@@ -545,45 +613,45 @@ class HausaufgabenCard extends HTMLElement {
     const zaehler = {};
     for (const a of d.offen) {
       if (!a.faellig || !a.fach) continue;
-      const t = d.woche.indexOf(a.faellig.slice(0, 10));
-      if (t >= 0) {
-        const k = `${t}|${a.fach.toLowerCase()}`;
+      const tg = d.woche.indexOf(a.faellig.slice(0, 10));
+      if (tg >= 0) {
+        const k = `${tg}|${a.fach.toLowerCase()}`;
         zaehler[k] = (zaehler[k] || 0) + 1;
       }
     }
     let zeilenAnzahl = 0;
     d.stundenplan.forEach((tag) => tag.forEach((f, i) => { if (f) zeilenAnzahl = Math.max(zeilenAnzahl, i + 1); }));
     zeilenAnzahl = Math.max(zeilenAnzahl, 1);
-    const kuerzel = ["Mo", "Di", "Mi", "Do", "Fr"];
+    const kuerzel = t("tage");
     const kopf = d.woche.map((w, i) => {
       const heute = w === d.heute ? "heute" : "";
-      return `<th class="${heute}"><span class="tg">${kuerzel[i]}</span><small>${datum(w).toLocaleDateString("de-DE", { day: "2-digit", month: "2-digit" })}</small></th>`;
+      return `<th class="${heute}"><span class="tg">${kuerzel[i]}</span><small>${datum(w).toLocaleDateString(t("locale"), { day: "2-digit", month: "2-digit" })}</small></th>`;
     }).join("");
     const gezeigt = new Set();
     let zeilen = "";
     for (let s = 0; s < zeilenAnzahl; s++) {
       let z = `<tr><td class="nr">${s + 1}.</td>`;
-      for (let t = 0; t < 5; t++) {
-        const name = d.stundenplan[t][s] || "";
-        const vorbei = d.woche[t] < d.heute ? "vorbei" : "";
+      for (let tg = 0; tg < 5; tg++) {
+        const name = d.stundenplan[tg][s] || "";
+        const vorbei = d.woche[tg] < d.heute ? "vorbei" : "";
         if (!name) {
           z += `<td class="frei ${vorbei}"></td>`;
           continue;
         }
         const fach = this._fach(name);
-        const k = `${t}|${name.toLowerCase()}`;
+        const k = `${tg}|${name.toLowerCase()}`;
         let badge = "";
         if (zaehler[k] && !gezeigt.has(k)) {
           gezeigt.add(k);
-          badge = `<span class="hw" title="${zaehler[k]} Hausaufgabe(n) fällig"><ha-icon icon="mdi:pencil"></ha-icon>${zaehler[k]}</span>`;
+          badge = `<span class="hw" title="${t("hwFaellig", zaehler[k])}"><ha-icon icon="mdi:pencil"></ha-icon>${zaehler[k]}</span>`;
         }
-        z += `<td class="${vorbei}"><button class="zelle" style="${fachVars(fach?.farbe)}" data-neu="1" data-fach="${esc(name)}" data-datum="${d.woche[t]}"
-          title="${esc(name)}: Hausaufgabe für ${esc(kurz(d.woche[t]))} eintragen"><ha-icon icon="${esc(fach?.icon || "mdi:notebook")}"></ha-icon><span class="n">${esc(name.length > 15 ? abkuerzung(name) : name)}</span><span class="ab">${esc(abkuerzung(name))}</span>${badge}</button></td>`;
+        z += `<td class="${vorbei}"><button class="zelle" style="${fachVars(fach?.farbe)}" data-neu="1" data-fach="${esc(name)}" data-datum="${d.woche[tg]}"
+          title="${esc(t("hwFuer", name, kurz(d.woche[tg])))}"><ha-icon icon="${esc(fach?.icon || "mdi:notebook")}"></ha-icon><span class="n">${esc(name.length > 15 ? abkuerzung(name) : name)}</span><span class="ab">${esc(abkuerzung(name))}</span>${badge}</button></td>`;
       }
       zeilen += z + "</tr>";
     }
     const legende = d.faecher.map((f) => `<span style="${fachVars(f.farbe)}"><i></i>${esc(f.name)}</span>`).join("");
-    return `<h3><span class="mark">Stundenplan</span><span class="hinweis">Fach antippen = Hausaufgabe eintragen</span></h3>
+    return `<h3><span class="mark">${t("stundenplan")}</span><span class="hinweis">${t("fachAntippen")}</span></h3>
       <div class="blatt"><span class="tape l"></span><span class="tape r"></span>
         <div class="scroll"><table><thead><tr><th></th>${kopf}</tr></thead><tbody>${zeilen}</tbody></table></div>
         <div class="legende">${legende}</div>
@@ -603,17 +671,17 @@ class HausaufgabenCard extends HTMLElement {
   _chip(a) {
     const k = { "überfällig": "k-ueberfaellig", heute: "k-heute", morgen: "k-morgen", "später": "k-spaeter" }[a.kategorie] || "k-ohne";
     let text;
-    if (!a.faellig) text = "ohne Datum";
-    else if (a.kategorie === "überfällig") text = `⚠ seit ${kurz(a.faellig)}`;
-    else if (a.kategorie === "heute") text = "heute";
-    else if (a.kategorie === "morgen") text = "morgen";
+    if (!a.faellig) text = t("ohneDatum");
+    else if (a.kategorie === "überfällig") text = t("seit", kurz(a.faellig));
+    else if (a.kategorie === "heute") text = t("heute");
+    else if (a.kategorie === "morgen") text = t("morgen");
     else text = kurz(a.faellig);
     return `<span class="chip ${k}" data-edit="${a.uid}">${esc(text)}</span>`;
   }
 
   _zeile(a, erledigt) {
     return `<div class="zeile ${erledigt ? "weg" : ""}">
-      <button class="haken ${erledigt ? "an" : ""}" data-toggle="${a.uid}" data-status="${erledigt ? "needs_action" : "completed"}" aria-label="${erledigt ? "Wieder öffnen" : "Erledigt"}"><ha-icon icon="mdi:check-bold"></ha-icon></button>
+      <button class="haken ${erledigt ? "an" : ""}" data-toggle="${a.uid}" data-status="${erledigt ? "needs_action" : "completed"}" aria-label="${erledigt ? t("wiederOeffnen") : t("erledigt")}"><ha-icon icon="mdi:check-bold"></ha-icon></button>
       <div class="z-text" data-edit="${a.uid}">${esc(a.aufgabe)}${a.notiz ? `<div class="z-notiz"><ha-icon icon="mdi:paperclip"></ha-icon> ${esc(a.notiz)}</div>` : ""}</div>
       ${erledigt ? "" : this._chip(a)}
     </div>`;
@@ -621,7 +689,7 @@ class HausaufgabenCard extends HTMLElement {
 
   _hefte(d) {
     const hefte = this._gruppen(d.offen).map((g) => {
-      const name = g.fach || "Sonstiges";
+      const name = g.fach || t("sonstiges");
       return `<div class="heft" style="${fachVars(g.farbe)}">
         <div class="umschlag"><ha-icon icon="${esc(g.icon || (g.fach ? "mdi:notebook" : "mdi:clipboard-text-outline"))}"></ha-icon>
           <div class="etikett"><span class="nm">${esc(name)}</span><span class="zahl">${g.items.length}</span></div>
@@ -635,12 +703,12 @@ class HausaufgabenCard extends HTMLElement {
 
   _leer() {
     return `<div class="leer"><div class="sticker"><ha-icon icon="mdi:star"></ha-icon></div>
-      <div class="hand">Keine Hausaufgaben offen!<small>Super gemacht. Neue Aufgaben mit dem Bleistift eintragen.</small></div></div>`;
+      <div class="hand">${t("leer")}<small>${t("leerKlein")}</small></div></div>`;
   }
 
   _erledigt(d) {
     const zeilen = d.erledigt.slice(0, 30).map((a) => `<div style="${fachVars(a.farbe)}">${this._zeile(a, true)}</div>`).join("");
-    return `<details class="erledigt" ${this._erledigtOffen ? "open" : ""}><summary><ha-icon icon="mdi:check-all"></ha-icon>${d.erledigt.length} erledigt</summary>
+    return `<details class="erledigt" ${this._erledigtOffen ? "open" : ""}><summary><ha-icon icon="mdi:check-all"></ha-icon>${t("erledigtN", d.erledigt.length)}</summary>
       <div class="seite">${zeilen}</div></details>`;
   }
 
@@ -667,7 +735,7 @@ class HausaufgabenCard extends HTMLElement {
       await this._hass.callService("todo", "update_item", { item: el.dataset.toggle, status: zu }, { entity_id: this._config.entity });
     } catch (err) {
       this._render();
-      alert(`Konnte nicht speichern: ${err.message || err}`);
+      alert(t("konnteNicht", err.message || err));
     }
   }
 
@@ -676,6 +744,8 @@ class HausaufgabenCard extends HTMLElement {
   }
 
   _neu(fach, datumWert) {
+    // Vergangener Tag im Stundenplan angetippt: nächste Stunde in diesem Fach nehmen
+    if (datumWert && this._daten && datumWert < this._daten.heute) datumWert = "";
     this._dlg = { modus: "neu", fach, text: "", notiz: "", datum: datumWert || this._vorschlag(fach), manuell: !!datumWert, fehler: "" };
     this._dlgRender(true);
   }
@@ -704,36 +774,36 @@ class HausaufgabenCard extends HTMLElement {
     const faecher = [...d.faecher];
     if (s.fach && !this._fach(s.fach)) faecher.push({ name: s.fach, farbe: GRAU, icon: "mdi:notebook" });
     const wahl = faecher.map((f) => `<button class="${f.name.toLowerCase() === s.fach.toLowerCase() ? "an" : ""}" style="${fachVars(f.farbe)}" data-dlg="fach" data-wert="${esc(f.name)}"><ha-icon icon="${esc(f.icon)}"></ha-icon>${esc(f.name)}</button>`).join("")
-      + `<button class="${s.fach ? "" : "an"}" style="${fachVars(GRAU)}" data-dlg="fach" data-wert=""><ha-icon icon="mdi:clipboard-text-outline"></ha-icon>Ohne Fach</button>`;
+      + `<button class="${s.fach ? "" : "an"}" style="${fachVars(GRAU)}" data-dlg="fach" data-wert=""><ha-icon icon="mdi:clipboard-text-outline"></ha-icon>${t("ohneFach")}</button>`;
     const fach = this._fach(s.fach);
     const vorschlag = this._vorschlag(s.fach);
     const schnell = [
-      fach && d.vorschlag[fach.name] ? [d.vorschlag[fach.name], `Nächste ${fach.name}-Stunde`] : null,
-      [d.naechster_schultag, "Nächster Schultag"],
-      [plusTage(d.heute, 7), "In einer Woche"],
+      fach && d.vorschlag[fach.name] ? [d.vorschlag[fach.name], t("naechsteStunde", fach.name)] : null,
+      [d.naechster_schultag, t("naechsterSchultag")],
+      [plusTage(d.heute, 7), t("inWoche")],
     ].filter(Boolean);
     const gesehen = new Set();
     const schnellHtml = schnell.filter(([w]) => !gesehen.has(w) && gesehen.add(w))
-      .map(([w, t]) => `<button class="schnell ${s.datum === w ? "an" : ""}" data-dlg="datum" data-wert="${w}">${esc(t)} · ${esc(kurz(w))}</button>`).join("");
+      .map(([w, text]) => `<button class="schnell ${s.datum === w ? "an" : ""}" data-dlg="datum" data-wert="${w}">${esc(text)} · ${esc(kurz(w))}</button>`).join("");
     const hatPlan = fach && d.vorschlag[fach.name] && d.stundenplan.some((tag) => tag.some((x) => x && x.toLowerCase() === fach.name.toLowerCase()));
     this._dlgRoot.innerHTML = `<div class="overlay"><div class="block" role="dialog">
       <div class="spirale">${"<i></i>".repeat(9)}</div>
       <div class="b-inhalt">
-        <h4>${s.modus === "neu" ? "Neue Hausaufgabe" : "Hausaufgabe bearbeiten"}</h4>
-        <span class="lbl">Fach</span><div class="wahl">${wahl}</div>
-        <span class="lbl">Was ist auf?</span>
-        <textarea data-feld="text" placeholder="z. B. Buch S. 42 Nr. 3 und 4">${esc(s.text)}</textarea>
-        <span class="lbl">Bis wann?</span>
+        <h4>${s.modus === "neu" ? t("neu") : t("bearbeiten")}</h4>
+        <span class="lbl">${t("fach")}</span><div class="wahl">${wahl}</div>
+        <span class="lbl">${t("wasAuf")}</span>
+        <textarea data-feld="text" placeholder="${t("wasAufPh")}">${esc(s.text)}</textarea>
+        <span class="lbl">${t("bisWann")}</span>
         <div class="reihe"><input type="date" data-feld="datum" value="${esc(s.datum)}">${schnellHtml}</div>
-        ${hatPlan && !s.manuell ? `<div class="tipp">📅 Laut Stundenplan ist die nächste ${esc(fach.name)}-Stunde am ${esc(lang(vorschlag))}.</div>` : ""}
-        <span class="lbl">Notiz <small style="font-family:inherit;font-size:.7em;color:#90a4ae">(optional)</small></span>
-        <input type="text" data-feld="notiz" value="${esc(s.notiz)}" placeholder="z. B. Lösungsweg aufschreiben">
+        ${hatPlan && !s.manuell ? `<div class="tipp">${esc(t("laut", fach.name, lang(vorschlag)))}</div>` : ""}
+        <span class="lbl">${t("notiz")} <small style="font-family:inherit;font-size:.7em;color:#90a4ae">${t("optional")}</small></span>
+        <input type="text" data-feld="notiz" value="${esc(s.notiz)}" placeholder="${t("notizPh")}">
         ${s.fehler ? `<div class="fehler">${esc(s.fehler)}</div>` : ""}
         <div class="aktionen">
-          ${s.modus === "bearbeiten" ? `<button class="knopf k-weg ${s.loeschen ? "sicher" : ""}" data-dlg="loeschen"><ha-icon icon="mdi:delete-outline"></ha-icon>${s.loeschen ? "Wirklich löschen?" : "Löschen"}</button>` : ""}
+          ${s.modus === "bearbeiten" ? `<button class="knopf k-weg ${s.loeschen ? "sicher" : ""}" data-dlg="loeschen"><ha-icon icon="mdi:delete-outline"></ha-icon>${s.loeschen ? t("wirklich") : t("loeschen")}</button>` : ""}
           <div class="rechts">
-            <button class="knopf k-ab" data-dlg="abbrechen">Abbrechen</button>
-            <button class="knopf k-ok" data-dlg="speichern"><ha-icon icon="mdi:check"></ha-icon>${s.modus === "neu" ? "Eintragen" : "Speichern"}</button>
+            <button class="knopf k-ab" data-dlg="abbrechen">${t("abbrechen")}</button>
+            <button class="knopf k-ok" data-dlg="speichern"><ha-icon icon="mdi:check"></ha-icon>${s.modus === "neu" ? t("eintragenKurz") : t("speichern")}</button>
           </div>
         </div>
       </div></div></div>`;
@@ -811,7 +881,7 @@ class HausaufgabenCard extends HTMLElement {
       }
       this._dlgZu();
     } catch (err) {
-      s.fehler = `Speichern fehlgeschlagen: ${err.message || err}`;
+      s.fehler = t("speichernFehler", err.message || err);
       this._dlgRender(false);
     }
   }
@@ -821,7 +891,7 @@ class HausaufgabenCard extends HTMLElement {
       await this._hass.callService("todo", "remove_item", { item: [this._dlg.uid] }, { entity_id: this._config.entity });
       this._dlgZu();
     } catch (err) {
-      this._dlg.fehler = `Löschen fehlgeschlagen: ${err.message || err}`;
+      this._dlg.fehler = t("loeschenFehler", err.message || err);
       this._dlgRender(false);
     }
   }
@@ -842,8 +912,8 @@ if (!customElements.get("hausaufgaben-card")) {
   window.customCards = window.customCards || [];
   window.customCards.push({
     type: "hausaufgaben-card",
-    name: "Hausaufgaben",
-    description: "Hausaufgabenheft mit Stundenplan im Schul-Look",
+    name: SPRACHE === "de" ? "Hausaufgaben" : "Homework",
+    description: SPRACHE === "de" ? "Hausaufgabenheft mit Stundenplan im Schul-Look" : "Homework planner with timetable in a school look",
     preview: false,
   });
   console.info(`%c HAUSAUFGABEN-CARD %c ${HA_VERSION} `, "background:#2e4d3f;color:#fff;border-radius:3px 0 0 3px", "background:#ffca28;color:#4e342e;border-radius:0 3px 3px 0");

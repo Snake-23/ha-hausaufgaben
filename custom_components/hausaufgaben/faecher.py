@@ -5,7 +5,7 @@ from __future__ import annotations
 from dataclasses import dataclass
 from typing import Any
 
-from .const import PALETTE, STANDARD_FAECHER, STANDARD_ICON
+from .const import PALETTE, STANDARD_FAECHER, STANDARD_FAECHER_EN, STANDARD_ICON
 
 
 def hex_zu_rgb(farbe: str) -> list[int]:
@@ -22,7 +22,7 @@ def rgb_zu_hex(rgb: Any) -> str | None:
 
 
 def _standard(name: str) -> tuple[str, str] | None:
-    for std, werte in STANDARD_FAECHER.items():
+    for std, werte in (STANDARD_FAECHER | STANDARD_FAECHER_EN).items():
         if std.casefold() == name.casefold():
             return werte
     return None

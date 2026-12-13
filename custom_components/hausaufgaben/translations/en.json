@@ -16,7 +16,7 @@
       },
       "faecher": {
         "title": "Choose subjects",
-        "description": "Choose the subjects. Missing one? Type its name and press Enter.",
+        "description": "Choose your child's subjects. Typical subjects are already selected. Missing one? Type its name and press Enter.",
         "data": {
           "faecher": "Subjects"
         }
@@ -104,6 +104,10 @@
           "stunde_9": "Lesson 9",
           "stunde_10": "Lesson 10"
         }
+      },
+      "dashboard": {
+        "title": "Dashboard for {kind}",
+        "description": "**Almost done!** This is how **{kind}** gets the school card on a dashboard.\n\n**Create a new dashboard:** Settings › Dashboards › Add dashboard › “New dashboard from scratch”. Open it, pencil › ⋮ › **Raw configuration editor**, delete everything and paste this:\n\n{dashboard}\n\n**Another child in the same dashboard:** copy only the lines starting at `- title:` below the existing view.\n\n**Just the card** in an existing dashboard (Add card › Manual):\n\n{karte}\n\n⚠️ **Important:** Reload the page once before opening the dashboard (on a computer `Ctrl + F5`, in the phone app reset the frontend cache under Settings › Companion app › Troubleshooting). Otherwise the browser doesn't know the new card yet and shows a configuration error. No extra card such as Bubble Card is needed.\n\nYou can show this text again later via **Configure › Show dashboard YAML**. Now tap **Submit** to finish the setup."
       }
     },
     "error": {
@@ -122,12 +126,13 @@
           "faecher": "📚 Subjects and colours",
           "plan_0": "🗓️ Timetable",
           "allgemein": "⚙️ General",
+          "dashboard": "📋 Show dashboard YAML",
           "speichern": "💾 Save and close"
         }
       },
       "faecher": {
         "title": "Choose subjects",
-        "description": "Choose the subjects. Missing one? Type its name and press Enter.",
+        "description": "Choose your child's subjects. Typical subjects are already selected. Missing one? Type its name and press Enter.",
         "data": {
           "faecher": "Subjects"
         }
@@ -223,6 +228,10 @@
           "stunde_9": "Lesson 9",
           "stunde_10": "Lesson 10"
         }
+      },
+      "dashboard": {
+        "title": "Dashboard for {kind}",
+        "description": "This is how **{kind}** gets the school card on a dashboard.\n\n**New dashboard:** Settings › Dashboards › Add dashboard › “New dashboard from scratch”. Open it, pencil › ⋮ › **Raw configuration editor**, replace everything with:\n\n{dashboard}\n\n**Another child in the same dashboard:** copy only the lines starting at `- title:` below the existing view.\n\n**Just the card** (Add card › Manual):\n\n{karte}\n\n⚠️ **Important:** Reload the page once before opening the dashboard (on a computer `Ctrl + F5`, in the phone app reset the frontend cache under Settings › Companion app › Troubleshooting). Otherwise the browser doesn't know the new card yet and shows a configuration error. No extra card such as Bubble Card is needed."
       }
     }
   },

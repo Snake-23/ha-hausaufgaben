@@ -59,6 +59,34 @@ STANDARD_FAECHER: dict[str, tuple[str, str]] = {
     "Förderunterricht": ("#78909C", "mdi:hand-heart"),
 }
 
+# Englische Fächer (wenn Home Assistant auf Englisch eingestellt ist)
+STANDARD_FAECHER_EN: dict[str, tuple[str, str]] = {
+    "English": ("#E53935", "mdi:book-open-page-variant"),
+    "Maths": ("#1E88E5", "mdi:calculator-variant"),
+    "Science": ("#43A047", "mdi:leaf"),
+    "German": ("#FBC02D", "mdi:translate"),
+    "French": ("#3949AB", "mdi:alpha-f-box"),
+    "Spanish": ("#F4511E", "mdi:alpha-s-box"),
+    "Art": ("#8E24AA", "mdi:palette"),
+    "Music": ("#EC407A", "mdi:music"),
+    "PE": ("#FB8C00", "mdi:run-fast"),
+    "Religious Education": ("#6D4C41", "mdi:candle"),
+    "Design & Technology": ("#8D6E63", "mdi:hammer-screwdriver"),
+    "Form Time": ("#00897B", "mdi:account-group-outline"),
+    "History": ("#A1887F", "mdi:castle"),
+    "Geography": ("#26A69A", "mdi:earth"),
+    "Computing": ("#546E7A", "mdi:laptop"),
+    "Biology": ("#7CB342", "mdi:sprout"),
+    "Chemistry": ("#00ACC1", "mdi:flask"),
+    "Physics": ("#5E35B1", "mdi:atom"),
+    "Citizenship": ("#D81B60", "mdi:account-group"),
+}
+
+GRUNDSCHULE_EN = [
+    "English", "Maths", "Science", "Art", "Music", "PE",
+    "Religious Education", "Design & Technology", "Form Time",
+]
+
 GRUNDSCHULE = [
     "Deutsch", "Mathe", "Sachunterricht", "Englisch", "Kunst", "Musik",
     "Sport", "Religion", "Werken", "Klassenleiterstunde",

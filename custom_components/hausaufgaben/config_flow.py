@@ -40,10 +40,13 @@ from .const import (
     DEFAULT_STUNDEN,
     DOMAIN,
     GRUNDSCHULE,
+    GRUNDSCHULE_EN,
     MAX_STUNDEN,
     STANDARD_FAECHER,
+    STANDARD_FAECHER_EN,
     WOCHENTAGE,
 )
+from .dashboard import platzhalter, todo_entity_id
 from .faecher import bereinige_namen, hex_zu_rgb, standard_farbe
 
 STUNDEN_SELECTOR = NumberSelector(
@@ -96,8 +99,10 @@ class _SchulSchritte:
                 return await self._nach_faechern()
             return await self.async_step_farben()
 
-        aktuell = self._fachnamen() or GRUNDSCHULE
-        auswahl = bereinige_namen(list(STANDARD_FAECHER) + aktuell)
+        deutsch = (self.hass.config.language or "de").lower().startswith("de")
+        aktuell = self._fachnamen() or (GRUNDSCHULE if deutsch else GRUNDSCHULE_EN)
+        katalog = STANDARD_FAECHER if deutsch else STANDARD_FAECHER_EN
+        auswahl = bereinige_namen(list(katalog) + aktuell)
         schema = vol.Schema(
             {
                 vol.Optional(CONF_FAECHER, default=aktuell): SelectSelector(
@@ -222,8 +227,21 @@ class HausaufgabenConfigFlow(_SchulSchritte, ConfigFlow, domain=DOMAIN):
         return await self._nach_plan()
 
     async def _nach_plan(self) -> ConfigFlowResult:
-        return self.async_create_entry(
-            title=self._kind, data={CONF_KIND: self._kind}, options=self._daten
+        return await self.async_step_dashboard()
+
+    async def async_step_dashboard(
+        self, user_input: dict[str, Any] | None = None
+    ) -> ConfigFlowResult:
+        """Zum Schluss die fertige Dashboard-YAML zum Kopieren zeigen."""
+        if user_input is not None:
+            return self.async_create_entry(
+                title=self._kind, data={CONF_KIND: self._kind}, options=self._daten
+            )
+        entity_id = todo_entity_id(self.hass, None, self._kind)
+        return self.async_show_form(
+            step_id="dashboard",
+            data_schema=vol.Schema({}),
+            description_placeholders=platzhalter(self._kind, entity_id),
         )
 
     @staticmethod
@@ -249,7 +267,7 @@ class HausaufgabenOptionsFlow(_SchulSchritte, OptionsFlow):
         self._init_daten()
         return self.async_show_menu(
             step_id="init",
-            menu_options=["faecher", "plan_0", "allgemein", "speichern"],
+            menu_options=["faecher", "plan_0", "allgemein", "dashboard", "speichern"],
         )
 
     async def async_step_faecher(self, user_input=None) -> ConfigFlowResult:
@@ -291,6 +309,20 @@ class HausaufgabenOptionsFlow(_SchulSchritte, OptionsFlow):
             }
         )
         return self.async_show_form(step_id="allgemein", data_schema=schema)
+
+    async def async_step_dashboard(
+        self, user_input: dict[str, Any] | None = None
+    ) -> ConfigFlowResult:
+        """Dashboard-YAML dieses Kindes noch einmal anzeigen."""
+        if user_input is not None:
+            return await self.async_step_init()
+        kind = self.config_entry.data[CONF_KIND]
+        entity_id = todo_entity_id(self.hass, self.config_entry.entry_id, kind)
+        return self.async_show_form(
+            step_id="dashboard",
+            data_schema=vol.Schema({}),
+            description_placeholders=platzhalter(kind, entity_id),
+        )
 
     async def async_step_speichern(
         self, user_input: dict[str, Any] | None = None

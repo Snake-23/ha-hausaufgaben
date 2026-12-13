@@ -16,7 +16,7 @@
       },
       "faecher": {
         "title": "Fächer auswählen",
-        "description": "Wähle die Fächer deines Kindes aus. Fehlt eins, einfach den Namen eintippen und mit Enter übernehmen.",
+        "description": "Wähle die Fächer deines Kindes aus. Typische Fächer sind schon vorausgewählt. Fehlt eins, einfach den Namen eintippen und mit Enter übernehmen.",
         "data": {
           "faecher": "Fächer"
         }
@@ -104,6 +104,10 @@
           "stunde_9": "9. Stunde",
           "stunde_10": "10. Stunde"
         }
+      },
+      "dashboard": {
+        "title": "Dashboard für {kind}",
+        "description": "**Fast geschafft!** So bekommt **{kind}** die Schul-Karte aufs Dashboard.\n\n**Neues Dashboard anlegen:** Einstellungen › Dashboards › Dashboard hinzufügen › „Neues Dashboard von Grund auf“. Dashboard öffnen, Stift › ⋮ › **Raw-Konfigurationseditor**, alles löschen und das hier einfügen:\n\n{dashboard}\n\n**Weiteres Kind im selben Dashboard:** nur die Zeilen ab `- title:` unter die vorhandene Ansicht kopieren.\n\n**Nur die Karte** in ein bestehendes Dashboard (Karte hinzufügen › Manuell):\n\n{karte}\n\n⚠️ **Wichtig:** Bevor du das Dashboard öffnest, die Seite einmal neu laden (am PC `Strg + F5`, in der Handy-App unter Einstellungen › Companion App › Fehlerbehebung den Frontend-Cache zurücksetzen). Sonst kennt der Browser die neue Karte noch nicht und zeigt einen Konfigurationsfehler. Eine Zusatzkarte wie Bubble Card wird nicht gebraucht.\n\nDiesen Text findest du später wieder unter **Konfigurieren › Dashboard-YAML anzeigen**. Jetzt auf **Absenden** tippen, um die Einrichtung abzuschließen."
       }
     },
     "error": {
@@ -122,12 +126,13 @@
           "faecher": "📚 Fächer und Farben",
           "plan_0": "🗓️ Stundenplan",
           "allgemein": "⚙️ Allgemein",
+          "dashboard": "📋 Dashboard-YAML anzeigen",
           "speichern": "💾 Speichern und schließen"
         }
       },
       "faecher": {
         "title": "Fächer auswählen",
-        "description": "Wähle die Fächer deines Kindes aus. Fehlt eins, einfach den Namen eintippen und mit Enter übernehmen.",
+        "description": "Wähle die Fächer deines Kindes aus. Typische Fächer sind schon vorausgewählt. Fehlt eins, einfach den Namen eintippen und mit Enter übernehmen.",
         "data": {
           "faecher": "Fächer"
         }
@@ -223,6 +228,10 @@
           "stunde_9": "9. Stunde",
           "stunde_10": "10. Stunde"
         }
+      },
+      "dashboard": {
+        "title": "Dashboard für {kind}",
+        "description": "So bekommt **{kind}** die Schul-Karte aufs Dashboard.\n\n**Neues Dashboard:** Einstellungen › Dashboards › Dashboard hinzufügen › „Neues Dashboard von Grund auf“. Öffnen, Stift › ⋮ › **Raw-Konfigurationseditor**, alles ersetzen durch:\n\n{dashboard}\n\n**Weiteres Kind im selben Dashboard:** nur die Zeilen ab `- title:` unter die vorhandene Ansicht kopieren.\n\n**Nur die Karte** (Karte hinzufügen › Manuell):\n\n{karte}\n\n⚠️ **Wichtig:** Bevor du das Dashboard öffnest, die Seite einmal neu laden (am PC `Strg + F5`, in der Handy-App unter Einstellungen › Companion App › Fehlerbehebung den Frontend-Cache zurücksetzen). Sonst kennt der Browser die neue Karte noch nicht und zeigt einen Konfigurationsfehler. Eine Zusatzkarte wie Bubble Card wird nicht gebraucht."
       }
     }
   },
