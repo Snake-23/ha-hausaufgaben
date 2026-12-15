@@ -2,32 +2,63 @@
   "config": {
     "step": {
       "user": {
-        "title": "Kind hinzufügen",
-        "description": "Für jedes Kind einmal einrichten. Danach wählst du Fächer, Farben und trägst den Stundenplan ein.",
+        "title": "👋 Kind hinzufügen",
+        "description": "Für jedes Kind einmal einrichten. Danach folgen Fächer, Farben, Design, Extras, Stundenplan, Benachrichtigungen und die eigene Ansicht.",
         "data": {
           "kind": "Name des Kindes",
           "stunden": "Stunden pro Tag (höchstens)",
           "stundenplan_jetzt": "Stundenplan jetzt eintragen"
         },
         "data_description": {
-          "stunden": "Wie viele Stunden hat der längste Schultag? Bestimmt die Zeilen im Stundenplan.",
+          "stunden": "Wie viele Stunden hat der längste Schultag?",
           "stundenplan_jetzt": "Geht auch später über „Konfigurieren“."
         }
       },
       "faecher": {
-        "title": "Fächer auswählen",
-        "description": "Wähle die Fächer deines Kindes aus. Typische Fächer sind schon vorausgewählt. Fehlt eins, einfach den Namen eintippen und mit Enter übernehmen.",
+        "title": "📚 Fächer auswählen",
+        "description": "Wähle die Fächer deines Kindes. Typische Fächer sind schon ausgewählt. Fehlt eins, den Namen eintippen und mit Enter übernehmen.",
         "data": {
           "faecher": "Fächer"
         }
       },
       "farben": {
-        "title": "Farben der Fächer",
-        "description": "Jedes Fach hat schon eine passende Farbe. Tippe auf eine Farbe, um sie zu ändern. Mit diesen Farben erscheinen Fächer und Hausaufgaben im Dashboard."
+        "title": "🎨 Farben der Fächer",
+        "description": "Jedes Fach hat schon eine passende Farbe. Tippe auf eine Farbe, um sie zu ändern."
+      },
+      "extras": {
+        "title": "✨ Design und Extras",
+        "description": "Wähle das Aussehen der Dashboard-Karte und welche Extras du nutzen möchtest. Alles lässt sich später unter „Konfigurieren“ ändern.",
+        "data": {
+          "design": "Design",
+          "extras": "Extras"
+        }
+      },
+      "ab": {
+        "title": "🔁 A/B-Wochen",
+        "description": "Ist die Woche ab **{datum}** eine A-Woche oder eine B-Woche? Danach wechselt es automatisch jede Woche.",
+        "data": {
+          "woche": "Diese Woche ist"
+        }
       },
       "plan_0": {
-        "title": "Stundenplan Montag (1/5)",
-        "description": "Wähle für jede Stunde am **Montag** das Fach aus. Freistunden und Stunden nach Schulschluss einfach leer lassen.",
+        "title": "🗓️ Stundenplan Montag{woche}",
+        "description": "Wähle für jede Stunde am **Montag** das Fach. Freistunden und Stunden nach Schulschluss leer lassen.",
+        "data": {
+          "stunde_1": "1. Stunde",
+          "stunde_2": "2. Stunde",
+          "stunde_3": "3. Stunde",
+          "stunde_4": "4. Stunde",
+          "stunde_5": "5. Stunde",
+          "stunde_6": "6. Stunde",
+          "stunde_7": "7. Stunde",
+          "stunde_8": "8. Stunde",
+          "stunde_9": "9. Stunde",
+          "stunde_10": "10. Stunde"
+        }
+      },
+      "plan_b_0": {
+        "title": "🗓️ Stundenplan Montag{woche}",
+        "description": "**B-Woche:** Fächer am **Montag**. Vorausgefüllt ist der Plan der A-Woche, nur Abweichungen ändern.",
         "data": {
           "stunde_1": "1. Stunde",
           "stunde_2": "2. Stunde",
@@ -42,8 +73,24 @@
         }
       },
       "plan_1": {
-        "title": "Stundenplan Dienstag (2/5)",
-        "description": "Wähle für jede Stunde am **Dienstag** das Fach aus. Freistunden und Stunden nach Schulschluss einfach leer lassen.",
+        "title": "🗓️ Stundenplan Dienstag{woche}",
+        "description": "Wähle für jede Stunde am **Dienstag** das Fach. Freistunden und Stunden nach Schulschluss leer lassen.",
+        "data": {
+          "stunde_1": "1. Stunde",
+          "stunde_2": "2. Stunde",
+          "stunde_3": "3. Stunde",
+          "stunde_4": "4. Stunde",
+          "stunde_5": "5. Stunde",
+          "stunde_6": "6. Stunde",
+          "stunde_7": "7. Stunde",
+          "stunde_8": "8. Stunde",
+          "stunde_9": "9. Stunde",
+          "stunde_10": "10. Stunde"
+        }
+      },
+      "plan_b_1": {
+        "title": "🗓️ Stundenplan Dienstag{woche}",
+        "description": "**B-Woche:** Fächer am **Dienstag**. Vorausgefüllt ist der Plan der A-Woche, nur Abweichungen ändern.",
         "data": {
           "stunde_1": "1. Stunde",
           "stunde_2": "2. Stunde",
@@ -58,8 +105,24 @@
         }
       },
       "plan_2": {
-        "title": "Stundenplan Mittwoch (3/5)",
-        "description": "Wähle für jede Stunde am **Mittwoch** das Fach aus. Freistunden und Stunden nach Schulschluss einfach leer lassen.",
+        "title": "🗓️ Stundenplan Mittwoch{woche}",
+        "description": "Wähle für jede Stunde am **Mittwoch** das Fach. Freistunden und Stunden nach Schulschluss leer lassen.",
+        "data": {
+          "stunde_1": "1. Stunde",
+          "stunde_2": "2. Stunde",
+          "stunde_3": "3. Stunde",
+          "stunde_4": "4. Stunde",
+          "stunde_5": "5. Stunde",
+          "stunde_6": "6. Stunde",
+          "stunde_7": "7. Stunde",
+          "stunde_8": "8. Stunde",
+          "stunde_9": "9. Stunde",
+          "stunde_10": "10. Stunde"
+        }
+      },
+      "plan_b_2": {
+        "title": "🗓️ Stundenplan Mittwoch{woche}",
+        "description": "**B-Woche:** Fächer am **Mittwoch**. Vorausgefüllt ist der Plan der A-Woche, nur Abweichungen ändern.",
         "data": {
           "stunde_1": "1. Stunde",
           "stunde_2": "2. Stunde",
@@ -74,8 +137,24 @@
         }
       },
       "plan_3": {
-        "title": "Stundenplan Donnerstag (4/5)",
-        "description": "Wähle für jede Stunde am **Donnerstag** das Fach aus. Freistunden und Stunden nach Schulschluss einfach leer lassen.",
+        "title": "🗓️ Stundenplan Donnerstag{woche}",
+        "description": "Wähle für jede Stunde am **Donnerstag** das Fach. Freistunden und Stunden nach Schulschluss leer lassen.",
+        "data": {
+          "stunde_1": "1. Stunde",
+          "stunde_2": "2. Stunde",
+          "stunde_3": "3. Stunde",
+          "stunde_4": "4. Stunde",
+          "stunde_5": "5. Stunde",
+          "stunde_6": "6. Stunde",
+          "stunde_7": "7. Stunde",
+          "stunde_8": "8. Stunde",
+          "stunde_9": "9. Stunde",
+          "stunde_10": "10. Stunde"
+        }
+      },
+      "plan_b_3": {
+        "title": "🗓️ Stundenplan Donnerstag{woche}",
+        "description": "**B-Woche:** Fächer am **Donnerstag**. Vorausgefüllt ist der Plan der A-Woche, nur Abweichungen ändern.",
         "data": {
           "stunde_1": "1. Stunde",
           "stunde_2": "2. Stunde",
@@ -90,8 +169,8 @@
         }
       },
       "plan_4": {
-        "title": "Stundenplan Freitag (5/5)",
-        "description": "Wähle für jede Stunde am **Freitag** das Fach aus. Freistunden und Stunden nach Schulschluss einfach leer lassen.",
+        "title": "🗓️ Stundenplan Freitag{woche}",
+        "description": "Wähle für jede Stunde am **Freitag** das Fach. Freistunden und Stunden nach Schulschluss leer lassen.",
         "data": {
           "stunde_1": "1. Stunde",
           "stunde_2": "2. Stunde",
@@ -105,13 +184,93 @@
           "stunde_10": "10. Stunde"
         }
       },
+      "plan_b_4": {
+        "title": "🗓️ Stundenplan Freitag{woche}",
+        "description": "**B-Woche:** Fächer am **Freitag**. Vorausgefüllt ist der Plan der A-Woche, nur Abweichungen ändern.",
+        "data": {
+          "stunde_1": "1. Stunde",
+          "stunde_2": "2. Stunde",
+          "stunde_3": "3. Stunde",
+          "stunde_4": "4. Stunde",
+          "stunde_5": "5. Stunde",
+          "stunde_6": "6. Stunde",
+          "stunde_7": "7. Stunde",
+          "stunde_8": "8. Stunde",
+          "stunde_9": "9. Stunde",
+          "stunde_10": "10. Stunde"
+        }
+      },
+      "ferien": {
+        "title": "🏖️ Ferien und Feiertage",
+        "description": "Wo wohnt ihr? Dann werden Schulferien und Feiertage automatisch erkannt: keine Fälligkeiten und keine Erinnerungen an freien Tagen. Die Daten kommen kostenlos von openholidaysapi.org und werden zwischengespeichert.",
+        "data": {
+          "land": "Land",
+          "schulferien": "Schulferien berücksichtigen",
+          "feiertage": "Feiertage berücksichtigen"
+        }
+      },
+      "region": {
+        "title": "📍 Bundesland / Region",
+        "description": "In welchem Bundesland bzw. welcher Region geht dein Kind zur Schule?",
+        "data": {
+          "region": "Region"
+        }
+      },
+      "freie_tage": {
+        "title": "📅 Eigene freie Tage",
+        "description": "Zusätzliche schulfreie Tage eintragen, z. B. Brückentage, beweglicher Ferientag, Projektwoche. Bisher eingetragen: **{anzahl}**. Leer lassen und Absenden, wenn du nichts eintragen möchtest.",
+        "data": {
+          "name": "Bezeichnung (optional)",
+          "von": "Von",
+          "bis": "Bis (leer = nur ein Tag)",
+          "weiter": "Danach noch einen Tag eintragen",
+          "loeschen": "Diese Einträge löschen"
+        }
+      },
+      "packliste": {
+        "title": "🎒 Schulranzen-Packliste",
+        "description": "Was muss an Tagen mit diesem Fach mit? Mehrere Dinge mit Komma trennen. Leere Felder werden ignoriert. Die Karte zeigt dann am Vorabend, was eingepackt werden muss.",
+        "data": {
+          "_immer": "Jeden Schultag"
+        }
+      },
+      "tests": {
+        "title": "📝 Klassenarbeiten und Tests",
+        "description": "Tests erkennt die Integration an Wörtern wie „Test“, „Arbeit“, „Klassenarbeit“ oder „Diktat“, oder du wählst beim Eintragen „Test“. Sie erscheinen mit Countdown auf der Karte.",
+        "data": {
+          "tage": "Lern-Erinnerung so viele Tage vorher"
+        }
+      },
+      "benachrichtigung": {
+        "title": "🔔 Benachrichtigungen für Eltern",
+        "description": "Wohin sollen Nachrichten gehen? Wähle ein oder mehrere Handys (Home Assistant App) oder Benachrichtigungen in Home Assistant. Nichts auswählen = keine Nachrichten.",
+        "data": {
+          "ziele": "Empfänger",
+          "erledigt": "Melden, wenn eine Aufgabe erledigt wurde",
+          "alles_fertig": "Melden, wenn alles für den nächsten Schultag fertig ist",
+          "erinnerung": "Am Vorabend warnen, wenn noch etwas offen ist",
+          "zeit": "Uhrzeit der Erinnerung",
+          "packliste_immer": "Packliste jeden Vorabend schicken, auch wenn alles erledigt ist"
+        }
+      },
+      "zugriff": {
+        "title": "👤 Eigene Ansicht für das Kind",
+        "description": "Hat dein Kind ein eigenes Benutzerkonto in Home Assistant (z. B. für sein Tablet oder Handy)? Dann hier auswählen. Das Kind sieht in der Karte nur seine eigenen Hausaufgaben und kann die Listen von Geschwistern nicht bearbeiten. Alle anderen Benutzer (Eltern) dürfen alles. Tipp: Das Konto des Kindes ohne Administratorrechte anlegen.",
+        "data": {
+          "benutzer": "Benutzerkonto des Kindes",
+          "eintragen": "Kind darf Aufgaben eintragen",
+          "bearbeiten": "Kind darf Aufgaben ändern",
+          "loeschen": "Kind darf Aufgaben löschen"
+        }
+      },
       "dashboard": {
-        "title": "Dashboard für {kind}",
-        "description": "**Fast geschafft!** So bekommt **{kind}** die Schul-Karte aufs Dashboard.\n\n**Neues Dashboard anlegen:** Einstellungen › Dashboards › Dashboard hinzufügen › „Neues Dashboard von Grund auf“. Dashboard öffnen, Stift › ⋮ › **Raw-Konfigurationseditor**, alles löschen und das hier einfügen:\n\n{dashboard}\n\n**Weiteres Kind im selben Dashboard:** nur die Zeilen ab `- title:` unter die vorhandene Ansicht kopieren.\n\n**Nur die Karte** in ein bestehendes Dashboard (Karte hinzufügen › Manuell):\n\n{karte}\n\n⚠️ **Wichtig:** Bevor du das Dashboard öffnest, die Seite einmal neu laden (am PC `Strg + F5`, in der Handy-App unter Einstellungen › Companion App › Fehlerbehebung den Frontend-Cache zurücksetzen). Sonst kennt der Browser die neue Karte noch nicht und zeigt einen Konfigurationsfehler. Eine Zusatzkarte wie Bubble Card wird nicht gebraucht.\n\nDiesen Text findest du später wieder unter **Konfigurieren › Dashboard-YAML anzeigen**. Jetzt auf **Absenden** tippen, um die Einrichtung abzuschließen."
+        "title": "🎉 Fertig: Dashboard für {kind}",
+        "description": "**Ein Dashboard für alle Kinder:** Einstellungen › Dashboards › Dashboard hinzufügen › „Neues Dashboard von Grund auf“. Öffnen, Stift › ⋮ › **Raw-Konfigurationseditor**, alles ersetzen durch:\n\n{dashboard}\n\nKinder mit eigenem Benutzerkonto sehen darin automatisch nur ihre Liste, Eltern können oben zwischen den Kindern wechseln. Das Dashboard brauchst du nur einmal anzulegen, auch bei mehreren Kindern.\n\n**Nur die Karte für {kind}** in ein bestehendes Dashboard (Karte hinzufügen › Manuell):\n\n{karte}\n\n⚠️ **Wichtig:** Vor dem ersten Öffnen die Seite neu laden (am PC `Strg + F5`, in der Handy-App den Frontend-Cache zurücksetzen). Sonst zeigt das Dashboard einen Konfigurationsfehler. Weitere Karten wie Bubble Card werden nicht gebraucht.\n\nDiesen Text findest du später unter **Konfigurieren › Dashboard-YAML anzeigen**."
       }
     },
     "error": {
-      "name_ungueltig": "Bitte einen gültigen Namen eingeben."
+      "name_ungueltig": "Bitte einen gültigen Namen eingeben.",
+      "bis_vor_von": "„Bis“ liegt vor „Von“."
     },
     "abort": {
       "already_configured": "Für dieses Kind gibt es schon eine Hausaufgabenliste."
@@ -120,38 +279,67 @@
   "options": {
     "step": {
       "init": {
-        "title": "Einstellungen",
-        "description": "Was möchtest du ändern? Zum Schluss auf **Speichern** tippen.",
+        "title": "⚙️ Einstellungen",
+        "description": "Was möchtest du ändern? **Zum Schluss auf „Speichern und schließen“ tippen**, erst dann werden Änderungen übernommen.",
         "menu_options": {
-          "faecher": "📚 Fächer und Farben",
-          "plan_0": "🗓️ Stundenplan",
+          "m_faecher": "📚 Fächer und Farben",
+          "m_plan": "🗓️ Stundenplan",
+          "m_extras": "✨ Design und Extras",
+          "m_ferien": "🏖️ Wohnort für Ferien und Feiertage",
+          "m_freie_tage": "📅 Eigene freie Tage",
+          "m_packliste": "🎒 Packliste",
+          "m_benachrichtigung": "🔔 Benachrichtigungen",
+          "m_zugriff": "👤 Eigene Ansicht für das Kind",
           "allgemein": "⚙️ Allgemein",
           "dashboard": "📋 Dashboard-YAML anzeigen",
           "speichern": "💾 Speichern und schließen"
         }
       },
       "faecher": {
-        "title": "Fächer auswählen",
-        "description": "Wähle die Fächer deines Kindes aus. Typische Fächer sind schon vorausgewählt. Fehlt eins, einfach den Namen eintippen und mit Enter übernehmen.",
+        "title": "📚 Fächer auswählen",
+        "description": "Wähle die Fächer deines Kindes. Typische Fächer sind schon ausgewählt. Fehlt eins, den Namen eintippen und mit Enter übernehmen.",
         "data": {
           "faecher": "Fächer"
         }
       },
       "farben": {
-        "title": "Farben der Fächer",
-        "description": "Jedes Fach hat schon eine passende Farbe. Tippe auf eine Farbe, um sie zu ändern. Mit diesen Farben erscheinen Fächer und Hausaufgaben im Dashboard."
+        "title": "🎨 Farben der Fächer",
+        "description": "Jedes Fach hat schon eine passende Farbe. Tippe auf eine Farbe, um sie zu ändern."
       },
-      "allgemein": {
-        "title": "Allgemein",
+      "extras": {
+        "title": "✨ Design und Extras",
+        "description": "Wähle das Aussehen der Dashboard-Karte und welche Extras du nutzen möchtest. Alles lässt sich später unter „Konfigurieren“ ändern.",
         "data": {
-          "stunden": "Stunden pro Tag (höchstens)",
-          "auto_faellig": "Fälligkeit automatisch setzen (nächste Stunde im Fach, sonst nächster Schultag)",
-          "erledigte_loeschen_nach": "Erledigte Aufgaben löschen nach (0 = nie)"
+          "design": "Design",
+          "extras": "Extras"
+        }
+      },
+      "ab": {
+        "title": "🔁 A/B-Wochen",
+        "description": "Ist die Woche ab **{datum}** eine A-Woche oder eine B-Woche? Danach wechselt es automatisch jede Woche.",
+        "data": {
+          "woche": "Diese Woche ist"
         }
       },
       "plan_0": {
-        "title": "Stundenplan Montag (1/5)",
-        "description": "Wähle für jede Stunde am **Montag** das Fach aus. Freistunden und Stunden nach Schulschluss einfach leer lassen.",
+        "title": "🗓️ Stundenplan Montag{woche}",
+        "description": "Wähle für jede Stunde am **Montag** das Fach. Freistunden und Stunden nach Schulschluss leer lassen.",
+        "data": {
+          "stunde_1": "1. Stunde",
+          "stunde_2": "2. Stunde",
+          "stunde_3": "3. Stunde",
+          "stunde_4": "4. Stunde",
+          "stunde_5": "5. Stunde",
+          "stunde_6": "6. Stunde",
+          "stunde_7": "7. Stunde",
+          "stunde_8": "8. Stunde",
+          "stunde_9": "9. Stunde",
+          "stunde_10": "10. Stunde"
+        }
+      },
+      "plan_b_0": {
+        "title": "🗓️ Stundenplan Montag{woche}",
+        "description": "**B-Woche:** Fächer am **Montag**. Vorausgefüllt ist der Plan der A-Woche, nur Abweichungen ändern.",
         "data": {
           "stunde_1": "1. Stunde",
           "stunde_2": "2. Stunde",
@@ -166,8 +354,24 @@
         }
       },
       "plan_1": {
-        "title": "Stundenplan Dienstag (2/5)",
-        "description": "Wähle für jede Stunde am **Dienstag** das Fach aus. Freistunden und Stunden nach Schulschluss einfach leer lassen.",
+        "title": "🗓️ Stundenplan Dienstag{woche}",
+        "description": "Wähle für jede Stunde am **Dienstag** das Fach. Freistunden und Stunden nach Schulschluss leer lassen.",
+        "data": {
+          "stunde_1": "1. Stunde",
+          "stunde_2": "2. Stunde",
+          "stunde_3": "3. Stunde",
+          "stunde_4": "4. Stunde",
+          "stunde_5": "5. Stunde",
+          "stunde_6": "6. Stunde",
+          "stunde_7": "7. Stunde",
+          "stunde_8": "8. Stunde",
+          "stunde_9": "9. Stunde",
+          "stunde_10": "10. Stunde"
+        }
+      },
+      "plan_b_1": {
+        "title": "🗓️ Stundenplan Dienstag{woche}",
+        "description": "**B-Woche:** Fächer am **Dienstag**. Vorausgefüllt ist der Plan der A-Woche, nur Abweichungen ändern.",
         "data": {
           "stunde_1": "1. Stunde",
           "stunde_2": "2. Stunde",
@@ -182,8 +386,24 @@
         }
       },
       "plan_2": {
-        "title": "Stundenplan Mittwoch (3/5)",
-        "description": "Wähle für jede Stunde am **Mittwoch** das Fach aus. Freistunden und Stunden nach Schulschluss einfach leer lassen.",
+        "title": "🗓️ Stundenplan Mittwoch{woche}",
+        "description": "Wähle für jede Stunde am **Mittwoch** das Fach. Freistunden und Stunden nach Schulschluss leer lassen.",
+        "data": {
+          "stunde_1": "1. Stunde",
+          "stunde_2": "2. Stunde",
+          "stunde_3": "3. Stunde",
+          "stunde_4": "4. Stunde",
+          "stunde_5": "5. Stunde",
+          "stunde_6": "6. Stunde",
+          "stunde_7": "7. Stunde",
+          "stunde_8": "8. Stunde",
+          "stunde_9": "9. Stunde",
+          "stunde_10": "10. Stunde"
+        }
+      },
+      "plan_b_2": {
+        "title": "🗓️ Stundenplan Mittwoch{woche}",
+        "description": "**B-Woche:** Fächer am **Mittwoch**. Vorausgefüllt ist der Plan der A-Woche, nur Abweichungen ändern.",
         "data": {
           "stunde_1": "1. Stunde",
           "stunde_2": "2. Stunde",
@@ -198,8 +418,24 @@
         }
       },
       "plan_3": {
-        "title": "Stundenplan Donnerstag (4/5)",
-        "description": "Wähle für jede Stunde am **Donnerstag** das Fach aus. Freistunden und Stunden nach Schulschluss einfach leer lassen.",
+        "title": "🗓️ Stundenplan Donnerstag{woche}",
+        "description": "Wähle für jede Stunde am **Donnerstag** das Fach. Freistunden und Stunden nach Schulschluss leer lassen.",
+        "data": {
+          "stunde_1": "1. Stunde",
+          "stunde_2": "2. Stunde",
+          "stunde_3": "3. Stunde",
+          "stunde_4": "4. Stunde",
+          "stunde_5": "5. Stunde",
+          "stunde_6": "6. Stunde",
+          "stunde_7": "7. Stunde",
+          "stunde_8": "8. Stunde",
+          "stunde_9": "9. Stunde",
+          "stunde_10": "10. Stunde"
+        }
+      },
+      "plan_b_3": {
+        "title": "🗓️ Stundenplan Donnerstag{woche}",
+        "description": "**B-Woche:** Fächer am **Donnerstag**. Vorausgefüllt ist der Plan der A-Woche, nur Abweichungen ändern.",
         "data": {
           "stunde_1": "1. Stunde",
           "stunde_2": "2. Stunde",
@@ -214,8 +450,8 @@
         }
       },
       "plan_4": {
-        "title": "Stundenplan Freitag (5/5)",
-        "description": "Wähle für jede Stunde am **Freitag** das Fach aus. Freistunden und Stunden nach Schulschluss einfach leer lassen.",
+        "title": "🗓️ Stundenplan Freitag{woche}",
+        "description": "Wähle für jede Stunde am **Freitag** das Fach. Freistunden und Stunden nach Schulschluss leer lassen.",
         "data": {
           "stunde_1": "1. Stunde",
           "stunde_2": "2. Stunde",
@@ -229,9 +465,129 @@
           "stunde_10": "10. Stunde"
         }
       },
+      "plan_b_4": {
+        "title": "🗓️ Stundenplan Freitag{woche}",
+        "description": "**B-Woche:** Fächer am **Freitag**. Vorausgefüllt ist der Plan der A-Woche, nur Abweichungen ändern.",
+        "data": {
+          "stunde_1": "1. Stunde",
+          "stunde_2": "2. Stunde",
+          "stunde_3": "3. Stunde",
+          "stunde_4": "4. Stunde",
+          "stunde_5": "5. Stunde",
+          "stunde_6": "6. Stunde",
+          "stunde_7": "7. Stunde",
+          "stunde_8": "8. Stunde",
+          "stunde_9": "9. Stunde",
+          "stunde_10": "10. Stunde"
+        }
+      },
+      "ferien": {
+        "title": "🏖️ Ferien und Feiertage",
+        "description": "Wo wohnt ihr? Dann werden Schulferien und Feiertage automatisch erkannt: keine Fälligkeiten und keine Erinnerungen an freien Tagen. Die Daten kommen kostenlos von openholidaysapi.org und werden zwischengespeichert.",
+        "data": {
+          "land": "Land",
+          "schulferien": "Schulferien berücksichtigen",
+          "feiertage": "Feiertage berücksichtigen"
+        }
+      },
+      "region": {
+        "title": "📍 Bundesland / Region",
+        "description": "In welchem Bundesland bzw. welcher Region geht dein Kind zur Schule?",
+        "data": {
+          "region": "Region"
+        }
+      },
+      "freie_tage": {
+        "title": "📅 Eigene freie Tage",
+        "description": "Zusätzliche schulfreie Tage eintragen, z. B. Brückentage, beweglicher Ferientag, Projektwoche. Bisher eingetragen: **{anzahl}**. Leer lassen und Absenden, wenn du nichts eintragen möchtest.",
+        "data": {
+          "name": "Bezeichnung (optional)",
+          "von": "Von",
+          "bis": "Bis (leer = nur ein Tag)",
+          "weiter": "Danach noch einen Tag eintragen",
+          "loeschen": "Diese Einträge löschen"
+        }
+      },
+      "packliste": {
+        "title": "🎒 Schulranzen-Packliste",
+        "description": "Was muss an Tagen mit diesem Fach mit? Mehrere Dinge mit Komma trennen. Leere Felder werden ignoriert. Die Karte zeigt dann am Vorabend, was eingepackt werden muss.",
+        "data": {
+          "_immer": "Jeden Schultag"
+        }
+      },
+      "tests": {
+        "title": "📝 Klassenarbeiten und Tests",
+        "description": "Tests erkennt die Integration an Wörtern wie „Test“, „Arbeit“, „Klassenarbeit“ oder „Diktat“, oder du wählst beim Eintragen „Test“. Sie erscheinen mit Countdown auf der Karte.",
+        "data": {
+          "tage": "Lern-Erinnerung so viele Tage vorher"
+        }
+      },
+      "benachrichtigung": {
+        "title": "🔔 Benachrichtigungen für Eltern",
+        "description": "Wohin sollen Nachrichten gehen? Wähle ein oder mehrere Handys (Home Assistant App) oder Benachrichtigungen in Home Assistant. Nichts auswählen = keine Nachrichten.",
+        "data": {
+          "ziele": "Empfänger",
+          "erledigt": "Melden, wenn eine Aufgabe erledigt wurde",
+          "alles_fertig": "Melden, wenn alles für den nächsten Schultag fertig ist",
+          "erinnerung": "Am Vorabend warnen, wenn noch etwas offen ist",
+          "zeit": "Uhrzeit der Erinnerung",
+          "packliste_immer": "Packliste jeden Vorabend schicken, auch wenn alles erledigt ist"
+        }
+      },
+      "zugriff": {
+        "title": "👤 Eigene Ansicht für das Kind",
+        "description": "Hat dein Kind ein eigenes Benutzerkonto in Home Assistant (z. B. für sein Tablet oder Handy)? Dann hier auswählen. Das Kind sieht in der Karte nur seine eigenen Hausaufgaben und kann die Listen von Geschwistern nicht bearbeiten. Alle anderen Benutzer (Eltern) dürfen alles. Tipp: Das Konto des Kindes ohne Administratorrechte anlegen.",
+        "data": {
+          "benutzer": "Benutzerkonto des Kindes",
+          "eintragen": "Kind darf Aufgaben eintragen",
+          "bearbeiten": "Kind darf Aufgaben ändern",
+          "loeschen": "Kind darf Aufgaben löschen"
+        }
+      },
+      "allgemein": {
+        "title": "⚙️ Allgemein",
+        "data": {
+          "stunden": "Stunden pro Tag (höchstens)",
+          "auto_faellig": "Fälligkeit automatisch setzen (nächste Stunde im Fach)",
+          "erledigte_loeschen_nach": "Erledigte Aufgaben löschen nach Tagen (0 = nie)",
+          "tage": "Lern-Erinnerung für Tests so viele Tage vorher"
+        }
+      },
       "dashboard": {
-        "title": "Dashboard für {kind}",
-        "description": "So bekommt **{kind}** die Schul-Karte aufs Dashboard.\n\n**Neues Dashboard:** Einstellungen › Dashboards › Dashboard hinzufügen › „Neues Dashboard von Grund auf“. Öffnen, Stift › ⋮ › **Raw-Konfigurationseditor**, alles ersetzen durch:\n\n{dashboard}\n\n**Weiteres Kind im selben Dashboard:** nur die Zeilen ab `- title:` unter die vorhandene Ansicht kopieren.\n\n**Nur die Karte** (Karte hinzufügen › Manuell):\n\n{karte}\n\n⚠️ **Wichtig:** Bevor du das Dashboard öffnest, die Seite einmal neu laden (am PC `Strg + F5`, in der Handy-App unter Einstellungen › Companion App › Fehlerbehebung den Frontend-Cache zurücksetzen). Sonst kennt der Browser die neue Karte noch nicht und zeigt einen Konfigurationsfehler. Eine Zusatzkarte wie Bubble Card wird nicht gebraucht."
+        "title": "🎉 Fertig: Dashboard für {kind}",
+        "description": "**Ein Dashboard für alle Kinder:** Einstellungen › Dashboards › Dashboard hinzufügen › „Neues Dashboard von Grund auf“. Öffnen, Stift › ⋮ › **Raw-Konfigurationseditor**, alles ersetzen durch:\n\n{dashboard}\n\nKinder mit eigenem Benutzerkonto sehen darin automatisch nur ihre Liste, Eltern können oben zwischen den Kindern wechseln. Das Dashboard brauchst du nur einmal anzulegen, auch bei mehreren Kindern.\n\n**Nur die Karte für {kind}** in ein bestehendes Dashboard (Karte hinzufügen › Manuell):\n\n{karte}\n\n⚠️ **Wichtig:** Vor dem ersten Öffnen die Seite neu laden (am PC `Strg + F5`, in der Handy-App den Frontend-Cache zurücksetzen). Sonst zeigt das Dashboard einen Konfigurationsfehler. Weitere Karten wie Bubble Card werden nicht gebraucht.\n\nDiesen Text findest du später unter **Konfigurieren › Dashboard-YAML anzeigen**."
+      }
+    },
+    "error": {
+      "bis_vor_von": "„Bis“ liegt vor „Von“."
+    }
+  },
+  "selector": {
+    "design": {
+      "options": {
+        "glas": "💎 Glas (dunkel und edel)",
+        "hell": "🌈 Hell (verspielt und hochwertig)",
+        "schule": "🏫 Schul-Look (Tafel und Hefte)"
+      }
+    },
+    "extras": {
+      "options": {
+        "ferien": "🏖️ Ferien und Feiertage (Wohnort wählbar, eigene freie Tage)",
+        "tests": "📝 Klassenarbeiten und Tests mit Countdown",
+        "packliste": "🎒 Schulranzen-Packliste",
+        "ab_wochen": "🔁 A/B-Wochen (zwei Stundenpläne)"
+      }
+    },
+    "woche": {
+      "options": {
+        "A": "A-Woche",
+        "B": "B-Woche"
+      }
+    },
+    "art": {
+      "options": {
+        "hausaufgabe": "Hausaufgabe",
+        "test": "Test / Klassenarbeit"
       }
     }
   },
@@ -254,6 +610,12 @@
       },
       "stundenplan": {
         "name": "Stundenplan nächster Schultag"
+      },
+      "naechster_test": {
+        "name": "Nächster Test"
+      },
+      "packliste": {
+        "name": "Packliste"
       }
     },
     "binary_sensor": {
@@ -266,10 +628,18 @@
       }
     }
   },
+  "exceptions": {
+    "keine_berechtigung": {
+      "message": "Keine Berechtigung: Die Liste von {kind} darf von diesem Benutzer so nicht geändert werden."
+    },
+    "keine_liste": {
+      "message": "{entity_id} ist keine Hausaufgabenliste."
+    }
+  },
   "services": {
     "eintragen": {
       "name": "Hausaufgabe eintragen",
-      "description": "Trägt eine Hausaufgabe in die Liste eines Kindes ein.",
+      "description": "Trägt eine Hausaufgabe oder einen Test in die Liste eines Kindes ein.",
       "fields": {
         "entity_id": {
           "name": "Liste",
@@ -290,6 +660,10 @@
         "notiz": {
           "name": "Notiz",
           "description": "Zusätzliche Hinweise."
+        },
+        "art": {
+          "name": "Art",
+          "description": "Hausaufgabe oder Test (nur mit dem Extra Tests)."
         }
       }
     }

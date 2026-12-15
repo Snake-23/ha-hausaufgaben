@@ -15,6 +15,49 @@ CONF_FAECHER = "faecher"
 CONF_STUNDENPLAN = "stundenplan"
 CONF_PLAN_JETZT = "stundenplan_jetzt"
 
+# Version 2.0
+CONF_DESIGN = "design"
+CONF_EXTRAS = "extras"
+CONF_FERIEN = "ferien"
+CONF_FREIE_TAGE = "freie_tage"
+CONF_PACKLISTE = "packliste"
+CONF_PLAN_B = "stundenplan_b"
+CONF_AB = "ab_wochen"
+CONF_TESTS = "tests"
+CONF_BENACHRICHTIGUNG = "benachrichtigung"
+CONF_ZUGRIFF = "zugriff"
+
+DESIGNS = ["glas", "hell", "schule"]
+DEFAULT_DESIGN = "glas"
+EXTRAS = ["ferien", "tests", "packliste", "ab_wochen"]
+
+ART_HAUSAUFGABE = "hausaufgabe"
+ART_TEST = "test"
+# Wörter, an denen ein Test / eine Klassenarbeit erkannt wird
+TEST_WOERTER = [
+    "test", "klassenarbeit", "arbeit", "klausur", "lernkontrolle", "lzk", "kontrolle",
+    "vokabeltest", "diktat", "quiz", "exam", "prüfung", "pruefung", "leistungskontrolle",
+]
+
+PACKLISTE_IMMER = "_immer"
+DEFAULT_TEST_TAGE = 3
+DEFAULT_ERINNERUNG_ZEIT = "17:00:00"
+NOTIFY_PERSISTENT = "persistent_notification"
+
+OPENHOLIDAYS_URL = "https://openholidaysapi.org"
+# Ersatz, falls die Ferien-Schnittstelle bei der Einrichtung nicht erreichbar ist
+BUNDESLAENDER = {
+    "DE-BW": "Baden-Württemberg", "DE-BY": "Bayern", "DE-BE": "Berlin", "DE-BB": "Brandenburg",
+    "DE-HB": "Bremen", "DE-HH": "Hamburg", "DE-HE": "Hessen", "DE-MV": "Mecklenburg-Vorpommern",
+    "DE-NI": "Niedersachsen", "DE-NW": "Nordrhein-Westfalen", "DE-RP": "Rheinland-Pfalz",
+    "DE-SL": "Saarland", "DE-SN": "Sachsen", "DE-ST": "Sachsen-Anhalt",
+    "DE-SH": "Schleswig-Holstein", "DE-TH": "Thüringen",
+}
+LAENDER = {"DE": "Deutschland", "AT": "Österreich", "CH": "Schweiz", "LI": "Liechtenstein",
+           "LU": "Luxemburg", "NL": "Niederlande", "BE": "Belgien", "FR": "Frankreich",
+           "IT": "Italien", "ES": "Spanien", "PT": "Portugal", "PL": "Polen", "CZ": "Tschechien",
+           "SK": "Slowakei", "HU": "Ungarn", "SI": "Slowenien", "HR": "Kroatien", "IE": "Irland"}
+
 DEFAULT_AUTO_DUE = True
 DEFAULT_CLEANUP_DAYS = 7
 DEFAULT_STUNDEN = 6
