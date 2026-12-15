@@ -22,3 +22,10 @@ eintragen:
       selector:
         text:
           multiline: true
+    art:
+      selector:
+        select:
+          options:
+            - hausaufgabe
+            - test
+          translation_key: art

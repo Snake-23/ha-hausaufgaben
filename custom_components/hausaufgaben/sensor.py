@@ -17,7 +17,7 @@ from homeassistant.config_entries import ConfigEntry
 from homeassistant.core import HomeAssistant
 from homeassistant.helpers.entity_platform import AddEntitiesCallback
 
-from .data import HausaufgabenData, heute, naechster_schultag
+from .data import HausaufgabenData, heute
 from .const import WOCHENTAGE
 from .entity import HausaufgabenEntity
 
@@ -31,9 +31,23 @@ def _anzahl(bedingung: Callable[[date | None, date], bool]):
 
 
 def _plan_morgen(data: HausaufgabenData) -> str:
-    tag = naechster_schultag()
-    faecher = [f for f in data.plan_tag(tag.weekday()) if f]
+    tag = data.naechster_schultag()
+    faecher = [f for f in data.plan_fuer(tag) if f]
     return ", ".join(faecher)[:250] if faecher else "frei"
+
+
+def _naechster_test(data: HausaufgabenData) -> date | None:
+    termine = [a.due_date for a in data.tests() if a.due_date]
+    return min(termine) if termine else None
+
+
+def _packliste(data: HausaufgabenData) -> str:
+    dinge = []
+    for eintrag in data.packliste_fuer(data.naechster_schultag()):
+        for d in eintrag["dinge"]:
+            if d not in dinge:
+                dinge.append(d)
+    return ", ".join(dinge)[:250] if dinge else "-"
 
 
 def _naechste(data: HausaufgabenData) -> date | None:
@@ -92,12 +106,31 @@ SENSOREN: tuple[HausaufgabenSensorDescription, ...] = (
     ),
 )
 
+EXTRA_SENSOREN: dict[str, HausaufgabenSensorDescription] = {
+    "tests": HausaufgabenSensorDescription(
+        key="naechster_test",
+        translation_key="naechster_test",
+        icon="mdi:file-document-edit",
+        device_class=SensorDeviceClass.DATE,
+        value_fn=_naechster_test,
+    ),
+    "packliste": HausaufgabenSensorDescription(
+        key="packliste",
+        translation_key="packliste",
+        icon="mdi:bag-personal",
+        value_fn=_packliste,
+    ),
+}
+
 
 async def async_setup_entry(
     hass: HomeAssistant, entry: ConfigEntry, async_add_entities: AddEntitiesCallback
 ) -> None:
     data: HausaufgabenData = entry.runtime_data
-    async_add_entities(HausaufgabenSensor(data, desc) for desc in SENSOREN)
+    beschreibungen = list(SENSOREN) + [
+        desc for extra, desc in EXTRA_SENSOREN.items() if data.extra(extra)
+    ]
+    async_add_entities(HausaufgabenSensor(data, desc) for desc in beschreibungen)
 
 
 class HausaufgabenSensor(HausaufgabenEntity, SensorEntity):
@@ -119,16 +152,22 @@ class HausaufgabenSensor(HausaufgabenEntity, SensorEntity):
     def extra_state_attributes(self) -> dict[str, Any] | None:
         key = self.entity_description.key
         if key == "stundenplan":
-            tag = naechster_schultag()
+            tag = self._data.naechster_schultag()
             return {
                 "tag": tag.isoformat(),
-                "stunden": self._data.plan_tag(tag.weekday()),
+                "stunden": self._data.plan_fuer(tag),
                 "woche": {
                     name: self._data.plan_tag(i)
                     for i, name in enumerate(WOCHENTAGE)
                 },
                 "faecher": [f.als_dict() for f in self._data.faecher],
             }
+        if key == "naechster_test":
+            tag = heute()
+            return {"tests": [self._data.aufgabe_dict(a, tag) for a in self._data.tests()]}
+        if key == "packliste":
+            tag = self._data.naechster_schultag()
+            return {"tag": tag.isoformat(), "liste": self._data.packliste_fuer(tag)}
         if not self.entity_description.mit_liste:
             return None
         tag = heute()

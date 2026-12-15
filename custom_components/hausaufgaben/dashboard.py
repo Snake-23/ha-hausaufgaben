@@ -1,4 +1,4 @@
-"""Fertige Dashboard-YAML für ein Kind erzeugen."""
+"""Fertige Dashboard-YAML erzeugen."""
 
 from __future__ import annotations
 
@@ -18,34 +18,27 @@ def todo_entity_id(hass: HomeAssistant, entry_id: str | None, kind: str) -> str:
     return f"todo.hausaufgaben_{slugify(kind)}"
 
 
-def _text(wert: str) -> str:
-    """Namen sicher als YAML-Text schreiben."""
-    return '"' + wert.replace("\\", "\\\\").replace('"', '\\"') + '"'
-
-
-def dashboard_yaml(kind: str, entity_id: str) -> str:
-    """Komplettes Dashboard (eine Ansicht pro Kind), Panel = ganze Bildschirmfläche."""
-    pfad = slugify(kind) or "kind"
+def dashboard_yaml() -> str:
+    """Ein Dashboard für alle: Kinder sehen ihre eigene Liste, Eltern können umschalten."""
     return (
         "views:\n"
-        f"  - title: {_text(kind)}\n"
-        f"    path: {pfad}\n"
+        "  - title: Hausaufgaben\n"
+        "    path: hausaufgaben\n"
         "    icon: mdi:school\n"
         "    type: panel\n"
         "    cards:\n"
         "      - type: custom:hausaufgaben-card\n"
-        f"        entity: {entity_id}\n"
     )
 
 
-def karten_yaml(entity_id: str) -> str:
-    return f"type: custom:hausaufgaben-card\nentity: {entity_id}\n"
+def karten_yaml(entity_id: str, design: str) -> str:
+    return f"type: custom:hausaufgaben-card\nentity: {entity_id}\ndesign: {design}\n"
 
 
-def platzhalter(kind: str, entity_id: str) -> dict[str, str]:
+def platzhalter(kind: str, entity_id: str, design: str) -> dict[str, str]:
     """Platzhalter für die Beschreibung im Einrichtungsdialog."""
     return {
         "kind": kind,
-        "dashboard": f"```yaml\n{dashboard_yaml(kind, entity_id)}```",
-        "karte": f"```yaml\n{karten_yaml(entity_id)}```",
+        "dashboard": f"```yaml\n{dashboard_yaml()}```",
+        "karte": f"```yaml\n{karten_yaml(entity_id, design)}```",
     }

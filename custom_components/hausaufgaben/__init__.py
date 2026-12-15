@@ -27,7 +27,8 @@ from .const import (
     SERVICE_EINTRAGEN,
     VERSION,
 )
-from .data import HausaufgabenData
+from .benachrichtigung import Benachrichtiger
+from .data import AKTION_EINTRAGEN, HausaufgabenData
 from .websocket import async_setup_websocket, finde_daten
 
 _LOGGER = logging.getLogger(__name__)
@@ -43,6 +44,7 @@ EINTRAGEN_SCHEMA = vol.Schema(
         vol.Required(ATTR_AUFGABE): cv.string,
         vol.Optional(ATTR_FAELLIG): cv.date,
         vol.Optional(ATTR_NOTIZ): cv.string,
+        vol.Optional("art"): vol.In(["hausaufgabe", "test"]),
     }
 )
 
@@ -73,13 +75,22 @@ async def async_setup(hass: HomeAssistant, config: ConfigType) -> bool:
         data = finde_daten(hass, entity_id)
         if data is None:
             raise ServiceValidationError(
-                f"{entity_id} ist keine Hausaufgabenliste dieser Integration."
+                translation_domain=DOMAIN,
+                translation_key="keine_liste",
+                translation_placeholders={"entity_id": entity_id},
+            )
+        if not data.darf(call.context.user_id, AKTION_EINTRAGEN):
+            raise ServiceValidationError(
+                translation_domain=DOMAIN,
+                translation_key="keine_berechtigung",
+                translation_placeholders={"kind": data.kind},
             )
         await data.async_add(
             call.data[ATTR_AUFGABE],
             call.data.get(ATTR_FAELLIG),
             call.data.get(ATTR_NOTIZ),
             fach=call.data.get(ATTR_FACH),
+            art=call.data.get("art"),
         )
 
     hass.services.async_register(
@@ -94,11 +105,23 @@ async def async_setup(hass: HomeAssistant, config: ConfigType) -> bool:
 async def async_setup_entry(hass: HomeAssistant, entry: ConfigEntry) -> bool:
     data = HausaufgabenData(hass, entry)
     await data.async_load()
-    await data.async_cleanup()
     entry.runtime_data = data
+    # Ferien/Feiertage: Zwischenspeicher sofort, aus dem Internet im Hintergrund (max. 1x pro Woche)
+    await data.async_ferien_aktualisieren(nur_cache=True)
+
+    async def _ferien_holen() -> None:
+        vorher = dict(data.api_frei)
+        await data.async_ferien_aktualisieren()
+        if data.api_frei != vorher:
+            data.notify()
+
+    entry.async_create_background_task(hass, _ferien_holen(), "hausaufgaben_ferien")
+    await data.async_cleanup()
+    entry.async_on_unload(Benachrichtiger(hass, data).starten())
 
     async def _tageswechsel(now: datetime) -> None:
-        # Nach Mitternacht: Erledigtes aufräumen und "heute/morgen" neu berechnen
+        # Nach Mitternacht: Ferien prüfen, Erledigtes aufräumen, "heute/morgen" neu berechnen
+        await data.async_ferien_aktualisieren()
         await data.async_cleanup()
         data.notify()
 

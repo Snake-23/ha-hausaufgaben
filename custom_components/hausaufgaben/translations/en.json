@@ -2,8 +2,8 @@
   "config": {
     "step": {
       "user": {
-        "title": "Add child",
-        "description": "Set up once per child. Next you choose subjects, colours and the timetable.",
+        "title": "👋 Add child",
+        "description": "Set up once per child. Next come subjects, colours, design, extras, timetable, notifications and the child's own view.",
         "data": {
           "kind": "Child's name",
           "stunden": "Lessons per day (max)",
@@ -15,18 +15,33 @@
         }
       },
       "faecher": {
-        "title": "Choose subjects",
-        "description": "Choose your child's subjects. Typical subjects are already selected. Missing one? Type its name and press Enter.",
+        "title": "📚 Choose subjects",
+        "description": "Choose your child's subjects. Typical subjects are preselected. Missing one? Type its name and press Enter.",
         "data": {
           "faecher": "Subjects"
         }
       },
       "farben": {
-        "title": "Subject colours",
-        "description": "Each subject already has a colour. Tap a colour to change it. Subjects and homework use these colours on the dashboard."
+        "title": "🎨 Subject colours",
+        "description": "Every subject already has a colour. Tap a colour to change it."
+      },
+      "extras": {
+        "title": "✨ Design and extras",
+        "description": "Choose the look of the dashboard card and which extras you want. Everything can be changed later via “Configure”.",
+        "data": {
+          "design": "Design",
+          "extras": "Extras"
+        }
+      },
+      "ab": {
+        "title": "🔁 A/B weeks",
+        "description": "Is the week starting **{datum}** an A week or a B week? It then alternates automatically every week.",
+        "data": {
+          "woche": "This week is"
+        }
       },
       "plan_0": {
-        "title": "Timetable Monday (1/5)",
+        "title": "🗓️ Timetable Monday{woche}",
         "description": "Choose the subject for each lesson on **Monday**. Leave free periods empty.",
         "data": {
           "stunde_1": "Lesson 1",
@@ -41,8 +56,24 @@
           "stunde_10": "Lesson 10"
         }
       },
+      "plan_b_0": {
+        "title": "🗓️ Timetable Monday{woche}",
+        "description": "**B week:** subjects on **Monday**. Prefilled with the A week, only change what differs.",
+        "data": {
+          "stunde_1": "Lesson 1",
+          "stunde_2": "Lesson 2",
+          "stunde_3": "Lesson 3",
+          "stunde_4": "Lesson 4",
+          "stunde_5": "Lesson 5",
+          "stunde_6": "Lesson 6",
+          "stunde_7": "Lesson 7",
+          "stunde_8": "Lesson 8",
+          "stunde_9": "Lesson 9",
+          "stunde_10": "Lesson 10"
+        }
+      },
       "plan_1": {
-        "title": "Timetable Tuesday (2/5)",
+        "title": "🗓️ Timetable Tuesday{woche}",
         "description": "Choose the subject for each lesson on **Tuesday**. Leave free periods empty.",
         "data": {
           "stunde_1": "Lesson 1",
@@ -57,8 +88,24 @@
           "stunde_10": "Lesson 10"
         }
       },
+      "plan_b_1": {
+        "title": "🗓️ Timetable Tuesday{woche}",
+        "description": "**B week:** subjects on **Tuesday**. Prefilled with the A week, only change what differs.",
+        "data": {
+          "stunde_1": "Lesson 1",
+          "stunde_2": "Lesson 2",
+          "stunde_3": "Lesson 3",
+          "stunde_4": "Lesson 4",
+          "stunde_5": "Lesson 5",
+          "stunde_6": "Lesson 6",
+          "stunde_7": "Lesson 7",
+          "stunde_8": "Lesson 8",
+          "stunde_9": "Lesson 9",
+          "stunde_10": "Lesson 10"
+        }
+      },
       "plan_2": {
-        "title": "Timetable Wednesday (3/5)",
+        "title": "🗓️ Timetable Wednesday{woche}",
         "description": "Choose the subject for each lesson on **Wednesday**. Leave free periods empty.",
         "data": {
           "stunde_1": "Lesson 1",
@@ -73,8 +120,24 @@
           "stunde_10": "Lesson 10"
         }
       },
+      "plan_b_2": {
+        "title": "🗓️ Timetable Wednesday{woche}",
+        "description": "**B week:** subjects on **Wednesday**. Prefilled with the A week, only change what differs.",
+        "data": {
+          "stunde_1": "Lesson 1",
+          "stunde_2": "Lesson 2",
+          "stunde_3": "Lesson 3",
+          "stunde_4": "Lesson 4",
+          "stunde_5": "Lesson 5",
+          "stunde_6": "Lesson 6",
+          "stunde_7": "Lesson 7",
+          "stunde_8": "Lesson 8",
+          "stunde_9": "Lesson 9",
+          "stunde_10": "Lesson 10"
+        }
+      },
       "plan_3": {
-        "title": "Timetable Thursday (4/5)",
+        "title": "🗓️ Timetable Thursday{woche}",
         "description": "Choose the subject for each lesson on **Thursday**. Leave free periods empty.",
         "data": {
           "stunde_1": "Lesson 1",
@@ -89,8 +152,24 @@
           "stunde_10": "Lesson 10"
         }
       },
+      "plan_b_3": {
+        "title": "🗓️ Timetable Thursday{woche}",
+        "description": "**B week:** subjects on **Thursday**. Prefilled with the A week, only change what differs.",
+        "data": {
+          "stunde_1": "Lesson 1",
+          "stunde_2": "Lesson 2",
+          "stunde_3": "Lesson 3",
+          "stunde_4": "Lesson 4",
+          "stunde_5": "Lesson 5",
+          "stunde_6": "Lesson 6",
+          "stunde_7": "Lesson 7",
+          "stunde_8": "Lesson 8",
+          "stunde_9": "Lesson 9",
+          "stunde_10": "Lesson 10"
+        }
+      },
       "plan_4": {
-        "title": "Timetable Friday (5/5)",
+        "title": "🗓️ Timetable Friday{woche}",
         "description": "Choose the subject for each lesson on **Friday**. Leave free periods empty.",
         "data": {
           "stunde_1": "Lesson 1",
@@ -105,13 +184,93 @@
           "stunde_10": "Lesson 10"
         }
       },
+      "plan_b_4": {
+        "title": "🗓️ Timetable Friday{woche}",
+        "description": "**B week:** subjects on **Friday**. Prefilled with the A week, only change what differs.",
+        "data": {
+          "stunde_1": "Lesson 1",
+          "stunde_2": "Lesson 2",
+          "stunde_3": "Lesson 3",
+          "stunde_4": "Lesson 4",
+          "stunde_5": "Lesson 5",
+          "stunde_6": "Lesson 6",
+          "stunde_7": "Lesson 7",
+          "stunde_8": "Lesson 8",
+          "stunde_9": "Lesson 9",
+          "stunde_10": "Lesson 10"
+        }
+      },
+      "ferien": {
+        "title": "🏖️ Holidays",
+        "description": "Where do you live? School holidays and public holidays are then detected automatically: no due dates and no reminders on days off. Data comes free of charge from openholidaysapi.org and is cached.",
+        "data": {
+          "land": "Country",
+          "schulferien": "Use school holidays",
+          "feiertage": "Use public holidays"
+        }
+      },
+      "region": {
+        "title": "📍 State / region",
+        "description": "In which state or region does your child go to school?",
+        "data": {
+          "region": "Region"
+        }
+      },
+      "freie_tage": {
+        "title": "📅 Own days off",
+        "description": "Add extra days off, e.g. bridge days, school-specific days off, project week. Entered so far: **{anzahl}**. Leave empty and submit if you don't need any.",
+        "data": {
+          "name": "Name (optional)",
+          "von": "From",
+          "bis": "Until (empty = single day)",
+          "weiter": "Add another one afterwards",
+          "loeschen": "Delete these entries"
+        }
+      },
+      "packliste": {
+        "title": "🎒 School bag packing list",
+        "description": "What has to be packed on days with this subject? Separate items with commas. Empty fields are ignored. The card then shows on the evening before what to pack.",
+        "data": {
+          "_immer": "Every school day"
+        }
+      },
+      "tests": {
+        "title": "📝 Tests and exams",
+        "description": "Tests are detected by words such as “test”, “exam” or “quiz”, or choose “Test” when adding. They appear with a countdown on the card.",
+        "data": {
+          "tage": "Revision reminder this many days before"
+        }
+      },
+      "benachrichtigung": {
+        "title": "🔔 Notifications for parents",
+        "description": "Where should messages go? Choose one or more phones (Home Assistant app) or Home Assistant notifications. Select nothing = no messages.",
+        "data": {
+          "ziele": "Recipients",
+          "erledigt": "Notify when a task was completed",
+          "alles_fertig": "Notify when everything for the next school day is done",
+          "erinnerung": "Warn the evening before if something is still open",
+          "zeit": "Reminder time",
+          "packliste_immer": "Send the packing list every evening, even if everything is done"
+        }
+      },
+      "zugriff": {
+        "title": "👤 Child's own view",
+        "description": "Does your child have their own Home Assistant user account (e.g. for a tablet or phone)? Select it here. The child then only sees their own homework in the card and cannot edit siblings' lists. All other users (parents) may do everything. Tip: create the child's account without administrator rights.",
+        "data": {
+          "benutzer": "Child's user account",
+          "eintragen": "Child may add tasks",
+          "bearbeiten": "Child may edit tasks",
+          "loeschen": "Child may delete tasks"
+        }
+      },
       "dashboard": {
-        "title": "Dashboard for {kind}",
-        "description": "**Almost done!** This is how **{kind}** gets the school card on a dashboard.\n\n**Create a new dashboard:** Settings › Dashboards › Add dashboard › “New dashboard from scratch”. Open it, pencil › ⋮ › **Raw configuration editor**, delete everything and paste this:\n\n{dashboard}\n\n**Another child in the same dashboard:** copy only the lines starting at `- title:` below the existing view.\n\n**Just the card** in an existing dashboard (Add card › Manual):\n\n{karte}\n\n⚠️ **Important:** Reload the page once before opening the dashboard (on a computer `Ctrl + F5`, in the phone app reset the frontend cache under Settings › Companion app › Troubleshooting). Otherwise the browser doesn't know the new card yet and shows a configuration error. No extra card such as Bubble Card is needed.\n\nYou can show this text again later via **Configure › Show dashboard YAML**. Now tap **Submit** to finish the setup."
+        "title": "🎉 Done: dashboard for {kind}",
+        "description": "**One dashboard for all children:** Settings › Dashboards › Add dashboard › “New dashboard from scratch”. Open it, pencil › ⋮ › **Raw configuration editor**, replace everything with:\n\n{dashboard}\n\nChildren with their own user account automatically see only their own list, parents can switch between children at the top. You only need this dashboard once, even for several children.\n\n**Just the card for {kind}** in an existing dashboard (Add card › Manual):\n\n{karte}\n\n⚠️ **Important:** Reload the page before opening it for the first time (on a computer `Ctrl + F5`, in the phone app reset the frontend cache). Otherwise the dashboard shows a configuration error. No other cards such as Bubble Card are needed.\n\nYou can show this again via **Configure › Show dashboard YAML**."
       }
     },
     "error": {
-      "name_ungueltig": "Please enter a valid name."
+      "name_ungueltig": "Please enter a valid name.",
+      "bis_vor_von": "“Until” is before “From”."
     },
     "abort": {
       "already_configured": "This child already has a homework list."
@@ -120,37 +279,50 @@
   "options": {
     "step": {
       "init": {
-        "title": "Settings",
-        "description": "What do you want to change? Finish with **Save**.",
+        "title": "⚙️ Settings",
+        "description": "What do you want to change? **Finish with “Save and close”**, only then are changes applied.",
         "menu_options": {
-          "faecher": "📚 Subjects and colours",
-          "plan_0": "🗓️ Timetable",
+          "m_faecher": "📚 Subjects and colours",
+          "m_plan": "🗓️ Timetable",
+          "m_extras": "✨ Design and extras",
+          "m_ferien": "🏖️ Location for holidays",
+          "m_freie_tage": "📅 Own days off",
+          "m_packliste": "🎒 Packing list",
+          "m_benachrichtigung": "🔔 Notifications",
+          "m_zugriff": "👤 Child's own view",
           "allgemein": "⚙️ General",
           "dashboard": "📋 Show dashboard YAML",
           "speichern": "💾 Save and close"
         }
       },
       "faecher": {
-        "title": "Choose subjects",
-        "description": "Choose your child's subjects. Typical subjects are already selected. Missing one? Type its name and press Enter.",
+        "title": "📚 Choose subjects",
+        "description": "Choose your child's subjects. Typical subjects are preselected. Missing one? Type its name and press Enter.",
         "data": {
           "faecher": "Subjects"
         }
       },
       "farben": {
-        "title": "Subject colours",
-        "description": "Each subject already has a colour. Tap a colour to change it. Subjects and homework use these colours on the dashboard."
+        "title": "🎨 Subject colours",
+        "description": "Every subject already has a colour. Tap a colour to change it."
       },
-      "allgemein": {
-        "title": "General",
+      "extras": {
+        "title": "✨ Design and extras",
+        "description": "Choose the look of the dashboard card and which extras you want. Everything can be changed later via “Configure”.",
         "data": {
-          "stunden": "Lessons per day (max)",
-          "auto_faellig": "Set due date automatically (next lesson of the subject, otherwise next school day)",
-          "erledigte_loeschen_nach": "Delete completed tasks after (0 = never)"
+          "design": "Design",
+          "extras": "Extras"
+        }
+      },
+      "ab": {
+        "title": "🔁 A/B weeks",
+        "description": "Is the week starting **{datum}** an A week or a B week? It then alternates automatically every week.",
+        "data": {
+          "woche": "This week is"
         }
       },
       "plan_0": {
-        "title": "Timetable Monday (1/5)",
+        "title": "🗓️ Timetable Monday{woche}",
         "description": "Choose the subject for each lesson on **Monday**. Leave free periods empty.",
         "data": {
           "stunde_1": "Lesson 1",
@@ -165,8 +337,24 @@
           "stunde_10": "Lesson 10"
         }
       },
+      "plan_b_0": {
+        "title": "🗓️ Timetable Monday{woche}",
+        "description": "**B week:** subjects on **Monday**. Prefilled with the A week, only change what differs.",
+        "data": {
+          "stunde_1": "Lesson 1",
+          "stunde_2": "Lesson 2",
+          "stunde_3": "Lesson 3",
+          "stunde_4": "Lesson 4",
+          "stunde_5": "Lesson 5",
+          "stunde_6": "Lesson 6",
+          "stunde_7": "Lesson 7",
+          "stunde_8": "Lesson 8",
+          "stunde_9": "Lesson 9",
+          "stunde_10": "Lesson 10"
+        }
+      },
       "plan_1": {
-        "title": "Timetable Tuesday (2/5)",
+        "title": "🗓️ Timetable Tuesday{woche}",
         "description": "Choose the subject for each lesson on **Tuesday**. Leave free periods empty.",
         "data": {
           "stunde_1": "Lesson 1",
@@ -181,8 +369,24 @@
           "stunde_10": "Lesson 10"
         }
       },
+      "plan_b_1": {
+        "title": "🗓️ Timetable Tuesday{woche}",
+        "description": "**B week:** subjects on **Tuesday**. Prefilled with the A week, only change what differs.",
+        "data": {
+          "stunde_1": "Lesson 1",
+          "stunde_2": "Lesson 2",
+          "stunde_3": "Lesson 3",
+          "stunde_4": "Lesson 4",
+          "stunde_5": "Lesson 5",
+          "stunde_6": "Lesson 6",
+          "stunde_7": "Lesson 7",
+          "stunde_8": "Lesson 8",
+          "stunde_9": "Lesson 9",
+          "stunde_10": "Lesson 10"
+        }
+      },
       "plan_2": {
-        "title": "Timetable Wednesday (3/5)",
+        "title": "🗓️ Timetable Wednesday{woche}",
         "description": "Choose the subject for each lesson on **Wednesday**. Leave free periods empty.",
         "data": {
           "stunde_1": "Lesson 1",
@@ -197,8 +401,24 @@
           "stunde_10": "Lesson 10"
         }
       },
+      "plan_b_2": {
+        "title": "🗓️ Timetable Wednesday{woche}",
+        "description": "**B week:** subjects on **Wednesday**. Prefilled with the A week, only change what differs.",
+        "data": {
+          "stunde_1": "Lesson 1",
+          "stunde_2": "Lesson 2",
+          "stunde_3": "Lesson 3",
+          "stunde_4": "Lesson 4",
+          "stunde_5": "Lesson 5",
+          "stunde_6": "Lesson 6",
+          "stunde_7": "Lesson 7",
+          "stunde_8": "Lesson 8",
+          "stunde_9": "Lesson 9",
+          "stunde_10": "Lesson 10"
+        }
+      },
       "plan_3": {
-        "title": "Timetable Thursday (4/5)",
+        "title": "🗓️ Timetable Thursday{woche}",
         "description": "Choose the subject for each lesson on **Thursday**. Leave free periods empty.",
         "data": {
           "stunde_1": "Lesson 1",
@@ -213,8 +433,24 @@
           "stunde_10": "Lesson 10"
         }
       },
+      "plan_b_3": {
+        "title": "🗓️ Timetable Thursday{woche}",
+        "description": "**B week:** subjects on **Thursday**. Prefilled with the A week, only change what differs.",
+        "data": {
+          "stunde_1": "Lesson 1",
+          "stunde_2": "Lesson 2",
+          "stunde_3": "Lesson 3",
+          "stunde_4": "Lesson 4",
+          "stunde_5": "Lesson 5",
+          "stunde_6": "Lesson 6",
+          "stunde_7": "Lesson 7",
+          "stunde_8": "Lesson 8",
+          "stunde_9": "Lesson 9",
+          "stunde_10": "Lesson 10"
+        }
+      },
       "plan_4": {
-        "title": "Timetable Friday (5/5)",
+        "title": "🗓️ Timetable Friday{woche}",
         "description": "Choose the subject for each lesson on **Friday**. Leave free periods empty.",
         "data": {
           "stunde_1": "Lesson 1",
@@ -229,9 +465,129 @@
           "stunde_10": "Lesson 10"
         }
       },
+      "plan_b_4": {
+        "title": "🗓️ Timetable Friday{woche}",
+        "description": "**B week:** subjects on **Friday**. Prefilled with the A week, only change what differs.",
+        "data": {
+          "stunde_1": "Lesson 1",
+          "stunde_2": "Lesson 2",
+          "stunde_3": "Lesson 3",
+          "stunde_4": "Lesson 4",
+          "stunde_5": "Lesson 5",
+          "stunde_6": "Lesson 6",
+          "stunde_7": "Lesson 7",
+          "stunde_8": "Lesson 8",
+          "stunde_9": "Lesson 9",
+          "stunde_10": "Lesson 10"
+        }
+      },
+      "ferien": {
+        "title": "🏖️ Holidays",
+        "description": "Where do you live? School holidays and public holidays are then detected automatically: no due dates and no reminders on days off. Data comes free of charge from openholidaysapi.org and is cached.",
+        "data": {
+          "land": "Country",
+          "schulferien": "Use school holidays",
+          "feiertage": "Use public holidays"
+        }
+      },
+      "region": {
+        "title": "📍 State / region",
+        "description": "In which state or region does your child go to school?",
+        "data": {
+          "region": "Region"
+        }
+      },
+      "freie_tage": {
+        "title": "📅 Own days off",
+        "description": "Add extra days off, e.g. bridge days, school-specific days off, project week. Entered so far: **{anzahl}**. Leave empty and submit if you don't need any.",
+        "data": {
+          "name": "Name (optional)",
+          "von": "From",
+          "bis": "Until (empty = single day)",
+          "weiter": "Add another one afterwards",
+          "loeschen": "Delete these entries"
+        }
+      },
+      "packliste": {
+        "title": "🎒 School bag packing list",
+        "description": "What has to be packed on days with this subject? Separate items with commas. Empty fields are ignored. The card then shows on the evening before what to pack.",
+        "data": {
+          "_immer": "Every school day"
+        }
+      },
+      "tests": {
+        "title": "📝 Tests and exams",
+        "description": "Tests are detected by words such as “test”, “exam” or “quiz”, or choose “Test” when adding. They appear with a countdown on the card.",
+        "data": {
+          "tage": "Revision reminder this many days before"
+        }
+      },
+      "benachrichtigung": {
+        "title": "🔔 Notifications for parents",
+        "description": "Where should messages go? Choose one or more phones (Home Assistant app) or Home Assistant notifications. Select nothing = no messages.",
+        "data": {
+          "ziele": "Recipients",
+          "erledigt": "Notify when a task was completed",
+          "alles_fertig": "Notify when everything for the next school day is done",
+          "erinnerung": "Warn the evening before if something is still open",
+          "zeit": "Reminder time",
+          "packliste_immer": "Send the packing list every evening, even if everything is done"
+        }
+      },
+      "zugriff": {
+        "title": "👤 Child's own view",
+        "description": "Does your child have their own Home Assistant user account (e.g. for a tablet or phone)? Select it here. The child then only sees their own homework in the card and cannot edit siblings' lists. All other users (parents) may do everything. Tip: create the child's account without administrator rights.",
+        "data": {
+          "benutzer": "Child's user account",
+          "eintragen": "Child may add tasks",
+          "bearbeiten": "Child may edit tasks",
+          "loeschen": "Child may delete tasks"
+        }
+      },
+      "allgemein": {
+        "title": "⚙️ General",
+        "data": {
+          "stunden": "Lessons per day (max)",
+          "auto_faellig": "Set due date automatically (next lesson of the subject)",
+          "erledigte_loeschen_nach": "Delete completed tasks after days (0 = never)",
+          "tage": "Test revision reminder this many days before"
+        }
+      },
       "dashboard": {
-        "title": "Dashboard for {kind}",
-        "description": "This is how **{kind}** gets the school card on a dashboard.\n\n**New dashboard:** Settings › Dashboards › Add dashboard › “New dashboard from scratch”. Open it, pencil › ⋮ › **Raw configuration editor**, replace everything with:\n\n{dashboard}\n\n**Another child in the same dashboard:** copy only the lines starting at `- title:` below the existing view.\n\n**Just the card** (Add card › Manual):\n\n{karte}\n\n⚠️ **Important:** Reload the page once before opening the dashboard (on a computer `Ctrl + F5`, in the phone app reset the frontend cache under Settings › Companion app › Troubleshooting). Otherwise the browser doesn't know the new card yet and shows a configuration error. No extra card such as Bubble Card is needed."
+        "title": "🎉 Done: dashboard for {kind}",
+        "description": "**One dashboard for all children:** Settings › Dashboards › Add dashboard › “New dashboard from scratch”. Open it, pencil › ⋮ › **Raw configuration editor**, replace everything with:\n\n{dashboard}\n\nChildren with their own user account automatically see only their own list, parents can switch between children at the top. You only need this dashboard once, even for several children.\n\n**Just the card for {kind}** in an existing dashboard (Add card › Manual):\n\n{karte}\n\n⚠️ **Important:** Reload the page before opening it for the first time (on a computer `Ctrl + F5`, in the phone app reset the frontend cache). Otherwise the dashboard shows a configuration error. No other cards such as Bubble Card are needed.\n\nYou can show this again via **Configure › Show dashboard YAML**."
+      }
+    },
+    "error": {
+      "bis_vor_von": "“Until” is before “From”."
+    }
+  },
+  "selector": {
+    "design": {
+      "options": {
+        "glas": "💎 Glass (dark and elegant)",
+        "hell": "🌈 Bright (playful and premium)",
+        "schule": "🏫 School look (chalkboard and exercise books)"
+      }
+    },
+    "extras": {
+      "options": {
+        "ferien": "🏖️ Holidays (choose location, own days off)",
+        "tests": "📝 Tests and exams with countdown",
+        "packliste": "🎒 School bag packing list",
+        "ab_wochen": "🔁 A/B weeks (two timetables)"
+      }
+    },
+    "woche": {
+      "options": {
+        "a": "A week",
+        "b": "B week"
+      }
+    },
+    "art": {
+      "options": {
+        "hausaufgabe": "Homework",
+        "test": "Test / exam"
       }
     }
   },
@@ -254,6 +610,12 @@
       },
       "stundenplan": {
         "name": "Timetable next school day"
+      },
+      "naechster_test": {
+        "name": "Next test"
+      },
+      "packliste": {
+        "name": "Packing list"
       }
     },
     "binary_sensor": {
@@ -266,10 +628,18 @@
       }
     }
   },
+  "exceptions": {
+    "keine_berechtigung": {
+      "message": "Not allowed: this user may not change {kind}'s list like this."
+    },
+    "keine_liste": {
+      "message": "{entity_id} is not a homework list."
+    }
+  },
   "services": {
     "eintragen": {
       "name": "Add homework",
-      "description": "Adds a homework task to a child's list.",
+      "description": "Adds homework or a test to a child's list.",
       "fields": {
         "entity_id": {
           "name": "List",
@@ -290,6 +660,10 @@
         "notiz": {
           "name": "Note",
           "description": "Additional notes."
+        },
+        "art": {
+          "name": "Type",
+          "description": "Homework or test (only with the tests extra)."
         }
       }
     }

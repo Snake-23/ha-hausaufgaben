@@ -12,9 +12,18 @@ from homeassistant.components.todo import (
 )
 from homeassistant.config_entries import ConfigEntry
 from homeassistant.core import HomeAssistant
+from homeassistant.exceptions import ServiceValidationError
 from homeassistant.helpers.entity_platform import AddEntitiesCallback
 
-from .data import STATUS_OFFEN, HausaufgabenData
+from .const import DOMAIN
+from .data import (
+    AKTION_ABHAKEN,
+    AKTION_BEARBEITEN,
+    AKTION_EINTRAGEN,
+    AKTION_LOESCHEN,
+    STATUS_OFFEN,
+    HausaufgabenData,
+)
 from .entity import HausaufgabenEntity
 
 
@@ -62,13 +71,31 @@ class HausaufgabenTodo(HausaufgabenEntity, TodoListEntity):
             for a in self._data.items
         ]
 
+    def _pruefen(self, aktion: str) -> None:
+        """Rechte des angemeldeten Benutzers prüfen (Kinder nur ihre eigene Liste)."""
+        user_id = self._context.user_id if self._context else None
+        if not self._data.darf(user_id, aktion):
+            raise ServiceValidationError(
+                translation_domain=DOMAIN,
+                translation_key="keine_berechtigung",
+                translation_placeholders={"kind": self._data.kind},
+            )
+
     async def async_create_todo_item(self, item: TodoItem) -> None:
+        self._pruefen(AKTION_EINTRAGEN)
         status = str(item.status) if item.status else STATUS_OFFEN
         await self._data.async_add(
             item.summary or "", _als_datum(item.due), item.description, status
         )
 
     async def async_update_todo_item(self, item: TodoItem) -> None:
+        alt = self._data.finde(item.uid)
+        nur_status = alt is not None and (
+            (item.summary or "").strip() == alt.summary
+            and _als_datum(item.due) == alt.due_date
+            and (item.description or None) == alt.description
+        )
+        self._pruefen(AKTION_ABHAKEN if nur_status else AKTION_BEARBEITEN)
         await self._data.async_update(
             item.uid,
             item.summary,
@@ -78,9 +105,11 @@ class HausaufgabenTodo(HausaufgabenEntity, TodoListEntity):
         )
 
     async def async_delete_todo_items(self, uids: list[str]) -> None:
+        self._pruefen(AKTION_LOESCHEN)
         await self._data.async_delete(uids)
 
     async def async_move_todo_item(
         self, uid: str, previous_uid: str | None = None
     ) -> None:
+        self._pruefen(AKTION_BEARBEITEN)
         await self._data.async_move(uid, previous_uid)
