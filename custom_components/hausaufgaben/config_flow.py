@@ -210,12 +210,12 @@ class _SchulSchritte:
         if heute.weekday() >= 5:
             montag += timedelta(days=7)
         if user_input is not None:
-            self._daten[CONF_AB] = {"montag": montag.isoformat(), "woche": user_input["woche"]}
+            self._daten[CONF_AB] = {"montag": montag.isoformat(), "woche": str(user_input["woche"]).upper()}
             return await self._nach("ab")
-        aktuell = self._daten.get(CONF_AB, {}).get("woche", "A")
+        aktuell = str(self._daten.get(CONF_AB, {}).get("woche", "A")).lower()
         schema = vol.Schema({
             vol.Required("woche", default=aktuell): SelectSelector(
-                SelectSelectorConfig(options=["A", "B"], translation_key="woche", mode=SelectSelectorMode.LIST)
+                SelectSelectorConfig(options=["a", "b"], translation_key="woche", mode=SelectSelectorMode.LIST)
             )
         })
         return self.async_show_form(

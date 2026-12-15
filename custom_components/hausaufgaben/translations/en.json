@@ -580,8 +580,8 @@
     },
     "woche": {
       "options": {
-        "A": "A week",
-        "B": "B week"
+        "a": "A week",
+        "b": "B week"
       }
     },
     "art": {
