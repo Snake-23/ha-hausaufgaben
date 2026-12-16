@@ -31,7 +31,7 @@ def _anzahl(bedingung: Callable[[date | None, date], bool]):
 
 
 def _plan_morgen(data: HausaufgabenData) -> str:
-    tag = data.naechster_schultag()
+    tag = data.stichtag()
     faecher = [f for f in data.plan_fuer(tag) if f]
     return ", ".join(faecher)[:250] if faecher else "frei"
 
@@ -43,7 +43,7 @@ def _naechster_test(data: HausaufgabenData) -> date | None:
 
 def _packliste(data: HausaufgabenData) -> str:
     dinge = []
-    for eintrag in data.packliste_fuer(data.naechster_schultag()):
+    for eintrag in data.packliste_fuer(data.stichtag()):
         for d in eintrag["dinge"]:
             if d not in dinge:
                 dinge.append(d)
@@ -152,7 +152,7 @@ class HausaufgabenSensor(HausaufgabenEntity, SensorEntity):
     def extra_state_attributes(self) -> dict[str, Any] | None:
         key = self.entity_description.key
         if key == "stundenplan":
-            tag = self._data.naechster_schultag()
+            tag = self._data.stichtag()
             return {
                 "tag": tag.isoformat(),
                 "stunden": self._data.plan_fuer(tag),
@@ -166,7 +166,7 @@ class HausaufgabenSensor(HausaufgabenEntity, SensorEntity):
             tag = heute()
             return {"tests": [self._data.aufgabe_dict(a, tag) for a in self._data.tests()]}
         if key == "packliste":
-            tag = self._data.naechster_schultag()
+            tag = self._data.stichtag()
             return {"tag": tag.isoformat(), "liste": self._data.packliste_fuer(tag)}
         if not self.entity_description.mit_liste:
             return None

@@ -1,0 +1,38 @@
+name: Release
+
+# Legt automatisch ein Release an, sobald auf main eine neue Versionsnummer
+# in custom_components/hausaufgaben/manifest.json steht.
+# Der Text des Releases ist die Beschreibung des letzten Commits.
+
+on:
+  push:
+    branches: [main]
+    paths:
+      - custom_components/hausaufgaben/manifest.json
+  workflow_dispatch:
+
+permissions:
+  contents: write
+
+jobs:
+  release:
+    name: Release erstellen
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+
+      - name: Version lesen
+        id: version
+        run: echo "tag=v$(jq -r .version custom_components/hausaufgaben/manifest.json)" >> "$GITHUB_OUTPUT"
+
+      - name: Release anlegen, falls es die Version noch nicht gibt
+        env:
+          GH_TOKEN: ${{ github.token }}
+          TAG: ${{ steps.version.outputs.tag }}
+        run: |
+          if gh release view "$TAG" >/dev/null 2>&1; then
+            echo "Release $TAG gibt es schon, nichts zu tun."
+            exit 0
+          fi
+          git log -1 --pretty=%B > notes.md
+          gh release create "$TAG" --target "$GITHUB_SHA" --title "$TAG" --notes-file notes.md --latest

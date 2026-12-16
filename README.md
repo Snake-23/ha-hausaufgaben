@@ -38,6 +38,7 @@ Das digitale Hausaufgabenheft mit Stundenplan: Fächer mit eigenen Farben, Hausa
 | 📝 **Klassenarbeiten** *(Extra)* | Tests mit Countdown und Lern-Erinnerung |
 | 🎒 **Packliste** *(Extra)* | Was am nächsten Schultag in den Ranzen muss |
 | 🔁 **A/B-Wochen** *(Extra)* | Zwei Stundenpläne im wöchentlichen Wechsel |
+| 🕙 **Morgens heute, später morgen** | Bis 10 Uhr zeigt die Karte Hausaufgaben und Packliste für heute, danach für den nächsten Schultag. Uhrzeit unter *Konfigurieren › Allgemein* einstellbar |
 | 📱 **Tablet ohne Scrollen** | Auf Tablet und PC passt alles auf einen Bildschirm, auch im Hochformat |
 
 Die Karte ist eingebaut: **Bubble Card, Mushroom oder andere Karten werden nicht gebraucht.** Alles läuft lokal und ist im normalen Backup enthalten. Nur für Ferien und Feiertage wird einmal pro Woche der kostenlose Dienst [OpenHolidays](https://openholidaysapi.org) abgefragt (nur Land und Region).
@@ -132,6 +133,7 @@ The digital homework planner with timetable for Home Assistant: colourful subjec
 * 🔔 Messages for parents to one or more phones: task done, all finished, warning the evening before
 * 👤 Own view: with their own user account a child only sees their own list and cannot change a sibling's
 * 🏖️ Holidays, 📝 tests and exams, 🎒 packing list, 🔁 A/B weeks as optional extras
+* 🕙 Until 10 am the card shows homework and packing list for today, afterwards for the next school day (time adjustable under *Configure › General*)
 * 📱 Tablet layout without scrolling, landscape and portrait
 * No other cards needed (no Bubble Card or Mushroom), everything local
 

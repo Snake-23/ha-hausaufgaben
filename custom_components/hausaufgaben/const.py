@@ -26,6 +26,8 @@ CONF_AB = "ab_wochen"
 CONF_TESTS = "tests"
 CONF_BENACHRICHTIGUNG = "benachrichtigung"
 CONF_ZUGRIFF = "zugriff"
+CONF_UMSCHALTEN = "umschalten"
+DEFAULT_UMSCHALTEN = "10:00:00"
 
 DESIGNS = ["glas", "hell", "schule"]
 DEFAULT_DESIGN = "glas"

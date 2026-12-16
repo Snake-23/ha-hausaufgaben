@@ -128,6 +128,14 @@ async def async_setup_entry(hass: HomeAssistant, entry: ConfigEntry) -> bool:
     entry.async_on_unload(
         async_track_time_change(hass, _tageswechsel, hour=0, minute=0, second=5)
     )
+    async def _umschalten(now: datetime) -> None:
+        # Ab der Umschaltzeit (Standard 10 Uhr) gilt der nächste Schultag
+        data.notify()
+
+    umschalt = data.umschaltzeit()
+    entry.async_on_unload(
+        async_track_time_change(hass, _umschalten, hour=umschalt.hour, minute=umschalt.minute, second=2)
+    )
     entry.async_on_unload(entry.add_update_listener(_optionen_geaendert))
 
     await hass.config_entries.async_forward_entry_setups(entry, PLATFORMS)
