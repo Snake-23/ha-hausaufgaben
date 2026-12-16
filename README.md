@@ -30,7 +30,7 @@ Das digitale Hausaufgabenheft mit Stundenplan: Fächer mit eigenen Farben, Hausa
 | | |
 |---|---|
 | 🎨 **Drei Designs** | Glas, Hell oder Schul-Look, mit Animationen beim Abhaken. Pro Kind wählbar |
-| 🗓️ **Stundenplan** | Fächer mit Farben, Montag bis Freitag, bis zu 10 Stunden. Fach antippen = Hausaufgabe für genau diese Stunde |
+| 🗓️ **Stundenplan** | Fächer mit Farben, bis zu 10 Stunden. Der aktuelle Tag steht immer links, freitags sieht man schon die nächste Woche. Fach antippen = Hausaufgabe für genau diese Stunde |
 | 🧠 **Kluges Fälligkeitsdatum** | Ohne Datum gilt die nächste Stunde in diesem Fach, Ferien und A/B-Wochen werden beachtet |
 | 🔔 **Nachrichten an Eltern** | An ein oder mehrere Handys: erledigt, alles fertig und Warnung am Vorabend, wenn noch etwas offen ist |
 | 👤 **Eigene Ansicht** | Mit eigenem Benutzerkonto sieht jedes Kind nur seine Liste. Beim Geschwisterkind kann es nichts ändern |
@@ -128,7 +128,7 @@ The digital homework planner with timetable for Home Assistant: colourful subjec
 **Features**
 
 * 🎨 Three designs: Glass, Bright or School look, with animations, per child
-* 🗓️ Timetable with colours, tap a subject to add homework for that lesson
+* 🗓️ Timetable with colours, today always on the left (on Friday you already see next week), tap a subject to add homework for that lesson
 * 🧠 Smart due date: the next lesson of that subject, holidays and A/B weeks included
 * 🔔 Messages for parents to one or more phones: task done, all finished, warning the evening before
 * 👤 Own view: with their own user account a child only sees their own list and cannot change a sibling's

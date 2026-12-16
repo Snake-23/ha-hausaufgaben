@@ -313,12 +313,18 @@ class HausaufgabenData:
         return ART_TEST if woerter & set(TEST_WOERTER) else ART_HAUSAUFGABE
 
     def anzeige_woche(self) -> list[date]:
-        """Mo-Fr der aktuellen Woche, ab Samstag die nächste Woche."""
+        """Fünf Wochentage ab heute (am Wochenende ab Montag).
+
+        Der aktuelle Tag steht immer links, am Freitag sieht man also schon
+        Montag bis Donnerstag der nächsten Woche.
+        """
         tag = heute()
-        montag = tag - timedelta(days=tag.weekday())
-        if tag.weekday() >= 5:
-            montag += timedelta(days=7)
-        return [montag + timedelta(days=i) for i in range(5)]
+        tage: list[date] = []
+        while len(tage) < 5:
+            if tag.weekday() < 5:
+                tage.append(tag)
+            tag += timedelta(days=1)
+        return tage
 
     # ------------------------------------------------------------ Packliste
     def packliste_fuer(self, tag: date) -> list[dict[str, Any]]:
@@ -595,9 +601,10 @@ class HausaufgabenData:
             "stunden": self.stunden,
             "woche": [d.isoformat() for d in woche],
             "woche_ab": ab,
+            "woche_ab_tage": [self.woche(d) for d in woche],
             "woche_frei": [self.frei_name(d) for d in woche],
             "wochentage": WOCHENTAGE,
-            "stundenplan": [self.plan_tag(i, ab) for i in range(5)],
+            "stundenplan": [self.plan_tag(d.weekday(), self.woche(d)) for d in woche],
             "faecher": [f.als_dict() for f in self.faecher],
             "vorschlag": {
                 f.name: self.faellig_fuer(f.name, tag).isoformat() for f in self.faecher

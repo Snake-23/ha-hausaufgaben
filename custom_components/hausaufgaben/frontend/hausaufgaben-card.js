@@ -526,6 +526,10 @@ td.ferien-zelle{border:1.5px dashed #cfd8dc;border-radius:8px;background:repeati
 .zl .n{overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
 .zl .ab2{display:none}
 .due-m{display:none}
+.wo .kopf.neue-woche{position:relative}
+.wo .kopf.neue-woche::before{content:"";position:absolute;left:0;top:8px;bottom:8px;width:2px;border-radius:2px;background:var(--akzent);opacity:.7}
+.ab-mini{display:inline-block;margin-left:4px;padding:0 5px;border-radius:6px;font-size:.75em;font-weight:800;background:var(--akzent,#2f5fd0);color:#fff;vertical-align:1px}
+th.neue-woche{border-left:2px dashed rgba(0,0,0,.25)}
 .neu-btn{display:inline-flex;align-items:center;gap:6px;border:none;cursor:pointer;color:#fff;font:inherit;font-weight:800;font-size:.95em;padding:12px 18px;border-radius:16px;
   background:linear-gradient(135deg,var(--akzent),var(--akzent2));box-shadow:0 12px 26px -12px var(--akzent),inset 0 1px 0 rgba(255,255,255,.3);transition:transform .25s cubic-bezier(.34,1.56,.64,1)}
 .neu-btn:hover{transform:translateY(-2px)}
@@ -1040,6 +1044,15 @@ class HausaufgabenCard extends HTMLElement {
     return t("inTagen", a.tage);
   }
 
+  // Kopf einer Stundenplan-Spalte: Wochentag aus dem Datum, Markierung beim Wechsel in die nächste Woche
+  _spalte(d, w, i) {
+    const tag = (datum(w).getDay() + 6) % 7;
+    const neu = i > 0 && datum(w) - datum(d.woche[i - 1]) > 864e5 * 1.5;
+    const ab = d.woche_ab_tage && d.woche_ab_tage[i] && d.woche_ab_tage[i] !== d.woche_ab_tage[0]
+      ? `<span class="ab-mini">${esc(d.woche_ab_tage[i])}</span>` : "";
+    return { kurz: t("tage")[tag], neu, ab };
+  }
+
   _mxPlan(d) {
     const r = d.rechte || {};
     const zaehler = {};
@@ -1055,10 +1068,10 @@ class HausaufgabenCard extends HTMLElement {
     let zeilen = 0;
     d.stundenplan.forEach((tag) => tag.forEach((f, i) => { if (f) zeilen = Math.max(zeilen, i + 1); }));
     zeilen = Math.max(zeilen, 1);
-    const kuerzel = t("tage");
     let html = `<div class="nr" style="grid-column:1;grid-row:1"></div>`;
     d.woche.forEach((w, tg) => {
-      html += `<div class="kopf ${w === d.heute ? "heute" : ""}" style="grid-column:${tg + 2};grid-row:1">${kuerzel[tg]}<small>${datum(w).toLocaleDateString(t("locale"), { day: "2-digit", month: "2-digit" })}</small></div>`;
+      const sp = this._spalte(d, w, tg);
+      html += `<div class="kopf ${w === d.heute ? "heute" : ""} ${sp.neu ? "neue-woche" : ""}" style="grid-column:${tg + 2};grid-row:1">${sp.kurz}${sp.ab}<small>${datum(w).toLocaleDateString(t("locale"), { day: "2-digit", month: "2-digit" })}</small></div>`;
     });
     for (let s = 0; s < zeilen; s++) html += `<div class="nr" style="grid-column:1;grid-row:${s + 2}">${s + 1}</div>`;
     const gezeigt = new Set();
@@ -1275,10 +1288,10 @@ class HausaufgabenCard extends HTMLElement {
     let zeilenAnzahl = 0;
     d.stundenplan.forEach((tag) => tag.forEach((f, i) => { if (f) zeilenAnzahl = Math.max(zeilenAnzahl, i + 1); }));
     zeilenAnzahl = Math.max(zeilenAnzahl, 1);
-    const kuerzel = t("tage");
     const kopf = d.woche.map((w, i) => {
       const heute = w === d.heute ? "heute" : "";
-      return `<th class="${heute}"><span class="tg">${kuerzel[i]}</span><small>${datum(w).toLocaleDateString(t("locale"), { day: "2-digit", month: "2-digit" })}</small></th>`;
+      const sp = this._spalte(d, w, i);
+      return `<th class="${heute} ${sp.neu ? "neue-woche" : ""}"><span class="tg">${sp.kurz}</span>${sp.ab}<small>${datum(w).toLocaleDateString(t("locale"), { day: "2-digit", month: "2-digit" })}</small></th>`;
     }).join("");
     const gezeigt = new Set();
     const darf = d.rechte?.eintragen !== false;
