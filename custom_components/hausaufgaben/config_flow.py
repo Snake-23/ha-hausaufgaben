@@ -33,6 +33,8 @@ from homeassistant.util import dt as dt_util
 from homeassistant.util import slugify
 
 from .const import (
+    CONF_UMSCHALTEN,
+    DEFAULT_UMSCHALTEN,
     CONF_AB,
     CONF_AUTO_DUE,
     CONF_BENACHRICHTIGUNG,
@@ -102,6 +104,7 @@ def standard_optionen() -> dict[str, Any]:
         CONF_TESTS: {"tage": DEFAULT_TEST_TAGE},
         CONF_BENACHRICHTIGUNG: {},
         CONF_ZUGRIFF: {},
+        CONF_UMSCHALTEN: DEFAULT_UMSCHALTEN,
     }
 
 
@@ -571,6 +574,7 @@ class HausaufgabenOptionsFlow(_SchulSchritte, OptionsFlow):
             self._daten[CONF_STUNDEN] = int(user_input[CONF_STUNDEN])
             if "tage" in user_input:
                 self._daten[CONF_TESTS] = {"tage": int(user_input["tage"])}
+            self._daten[CONF_UMSCHALTEN] = user_input.get(CONF_UMSCHALTEN, DEFAULT_UMSCHALTEN)
             return await self.async_step_init()
         felder: dict = {
             vol.Required(CONF_STUNDEN, default=self._daten[CONF_STUNDEN]): STUNDEN_SELECTOR,
@@ -578,6 +582,7 @@ class HausaufgabenOptionsFlow(_SchulSchritte, OptionsFlow):
             vol.Required(CONF_CLEANUP_DAYS, default=self._daten[CONF_CLEANUP_DAYS]): NumberSelector(
                 NumberSelectorConfig(min=0, max=60, step=1, mode=NumberSelectorMode.BOX, unit_of_measurement="d")
             ),
+            vol.Required(CONF_UMSCHALTEN, default=self._daten.get(CONF_UMSCHALTEN) or DEFAULT_UMSCHALTEN): TimeSelector(),
         }
         if self._extra("tests"):
             felder[vol.Required("tage", default=int(self._daten[CONF_TESTS].get("tage", DEFAULT_TEST_TAGE)))] = NumberSelector(

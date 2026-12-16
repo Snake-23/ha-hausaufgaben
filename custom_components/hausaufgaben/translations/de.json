@@ -550,7 +550,8 @@
           "stunden": "Stunden pro Tag (höchstens)",
           "auto_faellig": "Fälligkeit automatisch setzen (nächste Stunde im Fach)",
           "erledigte_loeschen_nach": "Erledigte Aufgaben löschen nach Tagen (0 = nie)",
-          "tage": "Lern-Erinnerung für Tests so viele Tage vorher"
+          "tage": "Lern-Erinnerung für Tests so viele Tage vorher",
+          "umschalten": "Ab dieser Uhrzeit Hausaufgaben und Packliste für den nächsten Schultag zeigen (vorher für heute)"
         }
       },
       "dashboard": {

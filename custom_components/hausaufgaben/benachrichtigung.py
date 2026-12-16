@@ -27,6 +27,7 @@ TEXTE = {
         "pack": "🎒 Für {tag} einpacken: {liste}",
         "tage": ["Montag", "Dienstag", "Mittwoch", "Donnerstag", "Freitag", "Samstag", "Sonntag"],
         "morgen": "morgen",
+        "heute": "heute",
     },
     "en": {
         "titel": "📚 Homework {kind}",
@@ -40,6 +41,7 @@ TEXTE = {
         "pack": "🎒 Pack for {tag}: {liste}",
         "tage": ["Monday", "Tuesday", "Wednesday", "Thursday", "Friday", "Saturday", "Sunday"],
         "morgen": "tomorrow",
+        "heute": "today",
     },
 }
 
@@ -99,6 +101,8 @@ class Benachrichtiger:
                 _LOGGER.warning("Benachrichtigung an %s fehlgeschlagen: %s", ziel, err)
 
     def _tag_text(self, tag) -> str:
+        if tag == heute():
+            return self.t["heute"]
         if tag == heute() + timedelta(days=1):
             return self.t["morgen"]
         return f"{self.t['tage'][tag.weekday()]} {tag.strftime('%d.%m.')}"
@@ -115,7 +119,7 @@ class Benachrichtiger:
                 self.async_senden(self.t["erledigt"].format(kind=self.data.kind, aufgabe=text))
             )
         elif ereignis == "alles_fertig" and self.einst.get("alles_fertig", True):
-            tag = self._tag_text(self.data.naechster_schultag())
+            tag = self._tag_text(self.data.stichtag())
             self.hass.async_create_task(
                 self.async_senden(self.t["alles_fertig"].format(kind=self.data.kind, tag=tag))
             )

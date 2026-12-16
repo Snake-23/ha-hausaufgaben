@@ -37,7 +37,7 @@ const TEXTE = {
     eintragenLang: "Hausaufgabe eintragen", eintragenKurz: "Eintragen",
     erledigtN: (n) => `${n} erledigt`, erledigtTitel: "✓ Erledigt",
     hakenTipp: "Haken antippen, um eine Aufgabe wieder zu öffnen.", schliessen: "Schließen",
-    allesErledigt: "Alles<br>erledigt!", morgenFertig: "Für morgen<br>fertig!", offen: "offen",
+    allesErledigt: "Alles<br>erledigt!", morgenFertig: (d) => `Fertig für<br>${d}!`, offen: "offen",
     ueberfaelligN: (n) => `${n} überfällig!`,
     hwFaellig: (n) => `${n} Hausaufgabe(n) fällig`, hwFuer: (f, d) => `${f}: Hausaufgabe für ${d} eintragen`,
     ohneDatum: "ohne Datum", seit: (d) => `⚠ seit ${d}`, heute: "heute", morgen: "morgen",
@@ -73,7 +73,7 @@ const TEXTE = {
     eintragenLang: "Add homework", eintragenKurz: "Add",
     erledigtN: (n) => `${n} done`, erledigtTitel: "✓ Done",
     hakenTipp: "Tap the tick to reopen a task.", schliessen: "Close",
-    allesErledigt: "All<br>done!", morgenFertig: "Ready for<br>tomorrow!", offen: "open",
+    allesErledigt: "All<br>done!", morgenFertig: (d) => `Ready for<br>${d}!`, offen: "open",
     ueberfaelligN: (n) => `${n} overdue!`,
     hwFaellig: (n) => `${n} homework due`, hwFuer: (f, d) => `${f}: add homework for ${d}`,
     ohneDatum: "no date", seit: (d) => `⚠ since ${d}`, heute: "today", morgen: "tomorrow",
@@ -573,7 +573,7 @@ td.ferien-zelle{border:1.5px dashed #cfd8dc;border-radius:8px;background:repeati
 .mx.fit.hoch .mx-grid{grid-template-columns:minmax(0,1fr);grid-template-rows:auto minmax(0,1fr)}
 .mx.fit .col-a,.mx.fit .col-b{min-height:0;overflow:hidden}
 .mx.fit .fab{right:22px;bottom:22px}
-.mx.fit .col-b .weitere{flex:1 0 auto}
+.mx.fit .col-b .weitere,.mx.fit .col-a .weitere{flex:1 0 auto}
 
 /* Dialog im modernen Look */
 .dlg.glas .block,.dlg.hell .block{border-radius:26px;overflow:hidden;font-family:"HA Jakarta","Plus Jakarta Sans",system-ui,sans-serif}
@@ -1014,7 +1014,7 @@ class HausaufgabenCard extends HTMLElement {
     const pills = [];
     if (d.frei_heute) pills.push(`<span class="pill ok">🏖️ ${esc(d.frei_heute)}</span>`);
     else if (!fokus.length) pills.push(`<span class="pill ok"><ha-icon icon="mdi:check-decagram"></ha-icon>${t("allesFertigTitel")}</span>`);
-    else pills.push(`<span class="pill warn"><ha-icon icon="mdi:pencil"></ha-icon>${t("nochOffen", fokus.length, this._tagText(d.naechster_schultag))}</span>`);
+    else pills.push(`<span class="pill warn"><ha-icon icon="mdi:pencil"></ha-icon>${t("nochOffen", fokus.length, this._tagText(d.fokus_tag || d.naechster_schultag))}</span>`);
     if (ueber) pills.push(`<span class="pill bad"><ha-icon icon="mdi:alert"></ha-icon>${t("ueberfaelligN", ueber)}</span>`);
     if (d.extras?.tests && d.tests.length && d.tests[0].tage != null && d.tests[0].tage <= 3) {
       pills.push(`<span class="pill warn">📝 ${esc(d.tests[0].fach || t("test"))} · ${esc(this._testTage(d.tests[0]))}</span>`);
@@ -1139,7 +1139,7 @@ class HausaufgabenCard extends HTMLElement {
     const r = d.rechte || {};
     const tablet = this._tablet;
     const hoch = tablet && window.innerHeight > window.innerWidth * 1.05;
-    const fokusTag = d.naechster_schultag;
+    const fokusTag = d.fokus_tag || d.naechster_schultag;
     const fokus = d.offen.filter((a) => !a.faellig || a.faellig <= fokusTag);
     const spaeter = d.offen.filter((a) => a.faellig && a.faellig > fokusTag);
     const kids = this._kidsLeiste(true);
@@ -1153,8 +1153,15 @@ class HausaufgabenCard extends HTMLElement {
     const plan = this._config.stundenplan && d.faecher.length ? this._mxPlan(d) : "";
     const erl = this._config.erledigte && d.erledigt.length
       ? `<button class="erl2" data-dlg-erledigt="1"><ha-icon icon="mdi:check-all"></ha-icon>${t("erledigtN", d.erledigt.length)}</button>` : "";
-    const colA = `${banner}${fokusHtml}${this._mxTests(d)}${this._mxPack(d)}`;
-    const colB = `${plan}${this._mxWeitere(spaeter)}${erl}`;
+    // Spalten ausgleichen: Ist links wenig los (z. B. morgens vor der Schule), wandert „Später“ nach links
+    const testsHtml = this._mxTests(d), packHtml = this._mxPack(d), weitereHtml = this._mxWeitere(spaeter);
+    const gruppen = new Set(spaeter.map((a) => a.fach || "")).size;
+    const hLinks = (banner ? 1.6 : 0) + 1.2 + Math.max(fokus.length, 1.6) + (testsHtml ? 2.6 : 0) + (packHtml ? 1.6 : 0);
+    const hPlan = plan ? 1.2 + d.stunden * 0.9 : 0;
+    const hSpaeter = spaeter.length ? 1.2 + spaeter.length + gruppen * 0.55 : 0;
+    const nachLinks = !hoch && Math.max(hLinks + hSpaeter, hPlan) < Math.max(hLinks, hPlan + hSpaeter);
+    const colA = `${banner}${fokusHtml}${testsHtml}${packHtml}${nachLinks ? weitereHtml : ""}`;
+    const colB = `${plan}${nachLinks ? "" : weitereHtml}${erl}`;
     const fab = r.eintragen !== false ? `<button class="fab" data-neu="1" aria-label="${t("eintragenLang")}"><ha-icon icon="mdi:plus"></ha-icon></button>` : "";
     const defs = `<svg width="0" height="0" style="position:absolute" aria-hidden="true"><defs><linearGradient id="mxVerlauf" x1="0" y1="0" x2="1" y2="1">
       <stop offset="0" style="stop-color:var(--akzent)"/><stop offset="1" style="stop-color:var(--akzent2)"/></linearGradient></defs></svg>`;
@@ -1239,7 +1246,7 @@ class HausaufgabenCard extends HTMLElement {
     const rechts = d.offen.length === 0
       ? `<div class="stern"><ha-icon icon="mdi:star"></ha-icon>${t("allesErledigt")}</div>`
       : d.fertig
-        ? `<div class="stern"><ha-icon icon="mdi:thumb-up"></ha-icon>${t("morgenFertig")}</div>`
+        ? `<div class="stern"><ha-icon icon="mdi:thumb-up"></ha-icon>${t("morgenFertig", this._tagText(d.fokus_tag || d.naechster_schultag))}</div>`
         : `<div class="kreis"><b>${d.offen.length}</b><span>${t("offen")}</span></div>${ueber ? `<div class="rotkreide">${t("ueberfaelligN", ueber)}</div>` : ""}`;
     return `<div class="rahmen"><div class="tafel">
         <div class="t-links">

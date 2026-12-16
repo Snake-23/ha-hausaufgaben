@@ -550,7 +550,8 @@
           "stunden": "Lessons per day (max)",
           "auto_faellig": "Set due date automatically (next lesson of the subject)",
           "erledigte_loeschen_nach": "Delete completed tasks after days (0 = never)",
-          "tage": "Test revision reminder this many days before"
+          "tage": "Test revision reminder this many days before",
+          "umschalten": "From this time show homework and packing list for the next school day (before: for today)"
         }
       },
       "dashboard": {

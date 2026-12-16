@@ -4,7 +4,7 @@ from __future__ import annotations
 
 from collections.abc import Callable
 from dataclasses import asdict, dataclass, fields
-from datetime import date, timedelta
+from datetime import date, time, timedelta
 from typing import Any
 import uuid
 
@@ -16,6 +16,8 @@ from homeassistant.util import dt as dt_util
 from homeassistant.util import slugify
 
 from .const import (
+    CONF_UMSCHALTEN,
+    DEFAULT_UMSCHALTEN,
     ART_HAUSAUFGABE,
     ART_TEST,
     CONF_AB,
@@ -207,6 +209,27 @@ class HausaufgabenData:
                 return tag
             tag += timedelta(days=1)
         return tag
+
+    def umschaltzeit(self) -> time:
+        """Ab dieser Uhrzeit zeigt die Karte den nächsten Schultag statt heute."""
+        wert = str(self.opt(CONF_UMSCHALTEN) or DEFAULT_UMSCHALTEN)
+        try:
+            teile = [int(x) for x in wert.split(":")[:2]]
+            return time(teile[0], teile[1] if len(teile) > 1 else 0)
+        except (ValueError, IndexError):
+            return time(10, 0)
+
+    def stichtag(self) -> date:
+        """Der Schultag, für den gerade Hausaufgaben und Packliste gelten.
+
+        An einem Schultag vor der Umschaltzeit (Standard 10 Uhr) ist das heute,
+        damit morgens vor der Schule nicht schon der nächste Tag angezeigt wird.
+        """
+        jetzt = dt_util.now()
+        tag = jetzt.date()
+        if self.ist_schultag(tag) and jetzt.time() < self.umschaltzeit():
+            return tag
+        return self.naechster_schultag(tag)
 
     async def async_ferien_aktualisieren(self, nur_cache: bool = False) -> None:
         if not self.extra("ferien"):
@@ -512,13 +535,13 @@ class HausaufgabenData:
         )
 
     def fertig(self) -> bool:
-        stichtag = self.naechster_schultag()
+        stichtag = self.stichtag()
         return not any(a.due_date is None or a.due_date <= stichtag for a in self.offen())
 
     def fortschritt(self) -> dict[str, int]:
         """Erledigt/gesamt für alles, was bis zum nächsten Schultag fällig ist."""
         tag = heute()
-        stichtag = self.naechster_schultag()
+        stichtag = self.stichtag()
         relevant = [
             a for a in self.items
             if not a.ist_test
@@ -553,6 +576,7 @@ class HausaufgabenData:
         tag = heute()
         woche = self.anzeige_woche()
         naechster = self.naechster_schultag(tag)
+        fokus = self.stichtag()
         erledigt = [a for a in self.items if a.erledigt]
         erledigt.sort(key=lambda a: a.completed_at or "", reverse=True)
         ab = self.woche(woche[0])
@@ -565,6 +589,7 @@ class HausaufgabenData:
             "rechte": self.rechte(user_id),
             "heute": tag.isoformat(),
             "naechster_schultag": naechster.isoformat(),
+            "fokus_tag": fokus.isoformat(),
             "frei_heute": self.frei_name(tag),
             "frei_bis": self._frei_bis(tag),
             "stunden": self.stunden,
@@ -579,7 +604,7 @@ class HausaufgabenData:
             },
             "fertig": self.fertig(),
             "fortschritt": self.fortschritt(),
-            "packliste": {"tag": naechster.isoformat(), "liste": self.packliste_fuer(naechster)},
+            "packliste": {"tag": fokus.isoformat(), "liste": self.packliste_fuer(fokus)},
             "tests": [self.aufgabe_dict(a, tag) for a in self.tests()],
             "offen": [self.aufgabe_dict(a, tag) for a in self.offen_sortiert()],
             "erledigt": [self.aufgabe_dict(a, tag) for a in erledigt],
